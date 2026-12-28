@@ -1,0 +1,59 @@
+﻿
+@{
+    ViewData["Title"] = "لیست رویدادها";
+}
+
+<section class="breadcrumb-area">
+    <div id="perticles-js"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-content">
+                    <h2 class="breadcrumb__title">رویدادها</h2>
+                    <ul class="breadcrumb__list">
+                        <li class="active__list-item"><a href="/">صفحه اصلی</a></li>
+                        <li class="active__list-item">رویدادها</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div id="inProgressExhibitionSection"></div>
+</section>
+
+<section>
+    <div id="inFutureExhibitionSection"></div>
+</section>
+
+<section>
+    <div id="pastExhibitionSection"></div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        loadInProgressExhibition();
+        loadInFutureExhibition();
+        loadPastExhibition();
+    });
+
+    function loadInProgressExhibition() {
+        Agrin2.AjaxManager.GetRequestAsync("/Exhibition/InProgressExhibitionList", function (data) {
+            $("#inProgressExhibitionSection").html(data);
+        }, "#inProgressExhibitionSection");
+    }
+
+    function loadInFutureExhibition() {
+        Agrin2.AjaxManager.GetRequestAsync("/Exhibition/InFutureExhibitionList", function (data) {
+            $("#inFutureExhibitionSection").html(data);
+        }, "#inFutureExhibitionSection");
+    }
+
+    function loadPastExhibition() {
+        Agrin2.AjaxManager.GetRequestAsync("/Exhibition/PastExhibitionList", function (data) {
+            $("#pastExhibitionSection").html(data);
+        }, "#pastExhibitionSection");
+    }
+</script>

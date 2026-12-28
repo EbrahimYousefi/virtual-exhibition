@@ -1,0 +1,63 @@
+﻿@model CompanyDetailViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">نام شرکت:</label>
+    <div class="col-8">
+        <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.CompanyName</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">نام هیئت مدیره:</label>
+    <div class="col-8">
+        <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.BoardName</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">نام مدیر عامل:</label>
+    <div class="col-8">
+        <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.CEOName</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">شماره ثبت:</label>
+    <div class="col-8">
+        <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-info">@Model.RegistrationNumber</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">شماره بهره برداری:</label>
+    <div class="col-8">
+        <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-success">@Model.OperationNumber</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label">تلفن همراه:</label>
+    <div class="col-8">
+        <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-success">@Model.Mobile</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label"> شماره تلفن:</label>
+    <div class="col-8">
+        <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-success">@Model.Tell</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label"> آدرس:</label>
+    <div class="col-8">
+        <span class="form-control-plaintext font-weight-bolder">@Model.Address</span>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <label class="col-4 col-form-label"> درباره شرکت:</label>
+    <div class="col-8">
+        <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.Description)</span>
+    </div>
+</div>
+<div class="modal-footer">
+    <button style="font-family:'Vazir'" type="button" class="btn btn-primary font-weight-bold" data-dismiss="modal">بستن</button>
+</div>

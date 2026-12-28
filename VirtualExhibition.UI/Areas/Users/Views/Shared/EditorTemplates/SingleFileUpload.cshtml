@@ -1,0 +1,141 @@
+﻿@model FileUploadViewModel
+
+@{
+    var secondSingleFieldName = ViewData.TemplateInfo.HtmlFieldPrefix;
+    var secondFileSelect = Guid.NewGuid();
+    var secondFileUpload = Guid.NewGuid();
+}
+
+<style>
+    .file-upload .file-select:hover {
+        border: none !important;
+    }
+
+
+    .file-upload .file-select:hover {
+        border: none !important;
+    }
+
+    .file-upload .file-select {
+        border: none !important;
+        height: auto !important;    }
+
+    .file-select {
+        text-align: center !important;
+    }
+
+    .file-upload {
+        top: 10px;
+    }
+</style>
+
+<script>
+    var secondSingleValueResult = "";
+
+    $(document).ready(function () {
+
+        $("#@secondFileSelect").bind("click", function () {
+            $(this).parents('#@secondFileUpload').find("input[type=file]").click();
+        });
+        $("#@secondFileUpload input[type=file]").bind("change", function () {
+            readSecondSingleURL(this);
+        });
+
+        loadSecondSingleFiles();
+    });
+
+    function loadSecondSingleFiles() {
+        secondSingleValueResult = "";
+        @{
+            if (Model!=null && Model.Base64Content != null)
+            {
+                 <text>
+                     secondSingleValueResult += '@Model.FileName' + "*" + '@Model.Base64Content' + '*' + '@Model.Id' + "?";
+                     $("#noSecondFile").text('@Model.FileName');
+                </text>
+            }
+            else
+            {
+                <text>
+                     $("#@secondFileUpload").removeClass('active');
+                     $("#noSecondFile").text("فایلی انتخاب نشده است...");
+                </text>
+            }
+        }
+        $("#@secondSingleFieldName").val(secondSingleValueResult);
+    }
+
+    function readSecondSinglefiles(secondfiles) {
+        var secondReader = new FileReader();
+        function readSecondFile(index) {
+            if (index >= secondfiles.length) {
+                $("#@secondSingleFieldName").val(secondSingleValueResult);
+                return
+            };
+            var secondFile = secondfiles[index];
+            if (secondFile.size <= 20000000 && (secondFile.type == "image/jpeg" || secondFile.type == "image/png")) {
+                secondReader.onload = function (e) {
+                    secondSingleValueResult = secondFile.name + "*" + e.target.result + "?";
+                    $('#thumbImageTwo').attr('src', e.target.result);
+                    readSecondFile(index + 1)
+                }
+            }
+            secondReader.readAsDataURL(secondFile);
+        }
+        readSecondFile(0);
+    }
+
+    function readSecondSingleURL(input) {
+        if (input.files && input.files[0]) {
+            if (input.files[0].size <= 20000000) {
+                $("#fileUploadResultSize").html("");
+                if (input.files[0].type == "image/jpeg" || input.files[0].type == "image/png") {
+                    $("#fileUploadResultType").html("");
+                    $("#noSecondFile").text(input.files[0].name);
+                    readSecondSinglefiles(input.files)
+                }
+                else {
+                    $("#@secondFileUpload").removeClass('active');
+                    $("#noSecondFile").text("فایلی انتخاب نشده است...");
+                    secondSingleValueResult = "";
+                    $("#fileUploadResultType").html("<i style='color: #F64E60' class='fa fa-exclamation-triangle' aria-hidden='true'></i> فرمت فایل باید به صورت PNG, JPG یا JPEG باشد")
+                }
+            }
+            else {
+                $("#@secondFileUpload").removeClass('active');
+                $("#noSecondFile").text("فایلی انتخاب نشده است...");
+                secondSingleValueResult = "";
+                $("#fileUploadResultSize").html("<i style='color: #F64E60' class='fa fa-exclamation-triangle' aria-hidden='true'></i> سایز فایل باید کمتر از 20 مگا بایت باشد");
+            }
+        }
+    }
+</script>
+
+<div class="file-upload" id="@secondFileUpload">
+    <div style=" margin-bottom: 10px; margin-top: 10px; text-align: center">
+        @if (Model != null && !string.IsNullOrEmpty(Model.FileName))
+        {
+            <img id="thumbImageTwo" height="100" width="100" style="border-radius: 10px; border: 1px dashed rgba(0,0,0,.12);" src="@Model.Base64Content">
+            <input type="hidden" id="@secondSingleFieldName" name="@secondSingleFieldName" value="fileName:@Model.FileName;@Model.Base64Content" />
+        }
+        else
+        {
+            <img id="thumbImageTwo" height="100" width="100" style="border-radius: 10px; border: 1px dashed rgba(0,0,0,.12);" src="~/image/No_image_available.png">
+            <input type="hidden" id="@secondSingleFieldName" name="@secondSingleFieldName" value="" />
+        }
+    </div>
+    <div style=" text-align: center; margin-bottom: 10px; margin-top: 20px;">
+        <span class="text-muted text-center">
+            فایل jpg, jpeg یا png و
+            <br />
+            حجم کمتر از 2 مگابایت
+        </span>
+    </div>
+    <div class="file-select" id="@secondFileSelect">
+        <div class="file-select-name" id="noSecondFile">فایلی انتخاب نشده است...</div>
+        <br />
+        <div class="btn btn-primary">انتخاب فایل <i class="fa fa-arrow-alt-circle-up ml-2"></i></div>
+        <input type="file" accept=".jpeg, .png, .jpg" name="secondSingleChooseFile" id="secondSingleChooseFile">
+        <input type="hidden" id="@secondSingleFieldName" name="@secondSingleFieldName" />
+    </div>
+</div>

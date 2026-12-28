@@ -1,0 +1,221 @@
+﻿@model MultiFileUploadViewModel
+
+@{var fieldName = ViewData.TemplateInfo.HtmlFieldPrefix;}
+
+<script>
+    var valueResult = "";
+    var result = [];
+
+    $(document).ready(function () {
+        $("#btnShowFiles").on("click", function () {
+            $("#fileUpload").click();
+        });
+        $("#fileUpload").change(function () {
+            readURL(this);
+        });
+        loadFiles();
+    });
+
+    function loadFiles() {
+        var html = "";
+        valueResult = "";
+        @{
+           if (Model!=null&&Model.ItemsList != null)
+           {
+               foreach(var item in Model.ItemsList)
+               {
+                   <text>
+                      result.push({ name: '@item.FileName', value: '@item.Base64Content',Id:'@item.Id' });
+                      html += "<div class='filePnale'>" + "<a href='#' id='deleteFileButton' class='deleteFile'><span><i class='fa fa-times deleteICon'></i></span></a>" + "<a href='#' class='showFile'><span class=fileName>" + '@item.FileName' + "</span></a>" + "</div>";
+                      valueResult += '@item.FileName' + "*" + '@item.Base64Content' +'*'+'@item.Id'+ "?";
+                  </text>
+               }
+           }
+        }
+        $("#Files_@fieldName").html(html);
+        $("#@fieldName").val(valueResult);
+        bindDeleteFile();
+        bindShowFile();
+    }
+
+    function deleteFileInArray(fileName) {
+        for(var index=0;index<result.length;index++){
+            if (result[index].name == fileName) {
+                result.splice(index, 1);
+                renewFilesValue();
+                break;
+            }
+        }
+    }
+
+    function renewFilesValue() {
+        valueResult = "";
+        for (var index = 0; index < result.length; index++) {
+            if (result[index].name && result[index].value)
+                valueResult += result[index].name + "*" + result[index].value + "*" + result[index].Id + "?";
+        }
+        $("#@fieldName").val(valueResult);
+    }
+
+    function bindDeleteFile() {
+        $(".deleteFile").bind("click", function () {
+            var fileName = $(this).parent("div").find(".fileName").html();
+             deleteFileInArray(fileName);
+            $(this).parent("div").html("");
+        });
+    }
+
+    function readmultifiles(files) {
+        var reader = new FileReader();
+        function readFile(index) {
+            if (index >= files.length) {
+                bindShowFile();
+                $("#@fieldName").val(valueResult);
+                return
+            };
+            var file = files[index];
+            if (file.size <= 10000000 && (file.type == "image/jpeg" || file.type == "image/png")) {
+                reader.onload = function (e) {
+                    result.push({ name: file.name, value: e.target.result });
+                    valueResult += file.name + "*" + e.target.result + "?";
+                    readFile(index + 1)
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        readFile(0);
+    }
+
+    function readURL(input) {
+        readmultifiles(input.files);
+        var html = $("#Files_@fieldName").html();
+        $.each(input.files, function (index, value) {
+            if (input.files[index].size <= 10000000) {
+                $("#galleryUploadResultSize").html("");
+                if (input.files[index].type == "image/jpeg" || input.files[index].type == "image/png") {
+                    $("#galleyUploadResultType").html("");
+                    html += "<div class='filePnale'>" + "<a href='#' id='deleteFileButton' class='deleteFile'><span><i class='fa fa-times deleteICon'></i></span></a>" + "<a href='#' class='showFile'><span class=fileName>" + value.name + "</span></a>" + "</div>";
+                }
+                else {
+                    $("#galleyUploadResultType").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i> فرمت فایل باید png، jpg با jpeg باشد");
+                }
+            }
+            else {
+                $("#galleryUploadResultSize").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i>حجم فایل باید کمتر از 10 مگابایت باشد");
+            }
+        });
+        $("#Files_@fieldName").html(html);
+        bindDeleteFile();
+    }
+
+    function bindShowFile() {
+        $(".showFile").on("click", function () {
+
+            $.post("/Documents/DownloadFileInUploader", { FileName: $(this).find('span').html(), Base64Content: findBase64Value($(this).find('span').html()), Id: findId($(this).find('span').html()) }, function (result) {
+                window.location="/Documents/ShowFile?fileName=" + result.fileName;
+            });
+        });
+    }
+
+    function findBase64Value(fileName) {
+        for (var index = 0; index < result.length; index++) {
+            if (result[index].name == fileName) {
+                return result[index].value;
+            }
+        }
+    }
+
+    function findId(fileName) {
+        for (var index = 0; index < result.length; index++) {
+            if (result[index].name == fileName) {
+                return result[index].Id;
+            }
+        }
+    }
+</script>
+
+<style>
+    .filePnale {
+        margin: 10px;
+    }
+
+    .deleteICon {
+        margin-left: 10px;
+        color: #d42f2f;
+        padding-right: 10px;
+    }
+
+    button.btnChooseFile {
+        width: 50px;
+        color: #3699FF;
+        height: 32px;
+        background: none;
+        border: 1px solid #3699FF;
+        text-align: center;
+        border-radius: 2px;
+        text-decoration: none;
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        right: 16%;
+        transform: translate(-50%, -50%);
+    }
+
+        button.btnChooseFile:before {
+            line-height: 12px;
+            background: rgba(0, 0, 0, 0);
+            padding: 10px 9px;
+            display: inline-block;
+            position: relative;
+            font-size: 17px;
+        }
+
+        button.btnChooseFile:hover {
+            border-color: #E1F0FF;
+            color: #E1F0FF;
+        }
+
+    .box-upload {
+        border: 1px solid #d2d2d2;
+        border-radius: 5px;
+        padding: 10px 0;
+        height: 118px
+    }
+
+        .box-upload .filelist {
+            overflow-y: scroll;
+            height: 94px;
+        }
+
+            .box-upload .filelist::-webkit-scrollbar-track {
+                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+                border-radius: 12px;
+                background-color: #F5F5F5;
+            }
+
+            .box-upload .filelist::-webkit-scrollbar {
+                width: 8px;
+                background-color: #F5F5F5;
+            }
+
+            .box-upload .filelist::-webkit-scrollbar-thumb {
+                border-radius: 10px;
+                -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+                background-color: #b9b9b9;
+            }
+</style>
+
+<div class="box-upload col-sm-12">
+
+    <div class="col-xs-8 filelist" style="border-left: 1px solid #ddd">
+        <input id="fileUpload" type="file" accept=".png, .jpg, .jpeg" value="select Files" style="display:none;" multiple="" />
+        <div id="Files_@fieldName"></div>
+        <input type="hidden" id="@fieldName" name="@fieldName" />
+    </div>
+
+    <div class="col-xs-4" style="border-left:1px solid #fff;min-height:94px;text-align:center;margin-left:220px">
+        <button id="btnShowFiles" type="button" class="btnChooseFile">
+            <i style="color: #3699FF;font-size: 17px;" class="fa fa-upload"></i>
+        </button>
+    </div>
+</div>

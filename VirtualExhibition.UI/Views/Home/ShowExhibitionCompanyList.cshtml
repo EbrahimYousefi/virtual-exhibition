@@ -1,0 +1,61 @@
+﻿@model UserCompanyExhibitionViewModel
+
+@{
+    Layout = null;
+}
+
+<li class="li-fa-close-icon">
+    <a onclick="showExhibitionCompanyList()" class="comment">
+        <span class="fa fa-times"></span>
+        <span class="tooltip">بستن</span>
+    </a>
+</li>
+
+@if (Model.UserCompanies.Any())
+{
+    int index = 1;
+
+    foreach (var item in Model.UserCompanies)
+    {
+        var topValue = index * 60;
+        string title = Regex.Replace(item.CompanyTitle, @"[^\w\d]", "-");
+        title = Regex.Replace(title, @"\-+", "-");
+        <li>
+            <a href='@Url.Action("ShowPlan", "Exhibition",new {code = item.CompanyCode, title = title})' style="right:20px;top:@(topValue)px" class="new_screenshot">مشاهده غرفه @item.CompanyTitle</a>
+        </li>
+
+        index++;
+    }
+
+    @if (Model.PaginateViewModel.TotalPages > 1)
+    {
+        <ul class="action-bar clearfix next-page-icon">
+            @if (Model.PaginateViewModel.ShowPrevious)
+            {
+                <li style=" margin-left: 50px;">
+                    <a onclick="addCompanyList('@(Model.PaginateViewModel.CurrentPage - 1)')" class="favourite">
+                        <span class="fa fa-forward"></span>
+                        <span class="tooltip">لیست قبلی</span>
+                    </a>
+                </li>
+            }
+
+            @if (Model.PaginateViewModel.ShowNext)
+            {
+                <li>
+                    <a onclick="addCompanyList('@(Model.PaginateViewModel.CurrentPage + 1)')" class="favourite">
+                        <span class="fa fa-backward"></span>
+                        <span class="tooltip">لیست بعدی </span>
+                    </a>
+                </li>
+            }
+        </ul>
+    }
+}
+
+else
+{
+    <li>
+        <a style="right:20px;top:70px" class="new_screenshot">هیچ شرکتی یافت نشد!</a>
+    </li>
+}

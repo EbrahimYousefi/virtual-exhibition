@@ -1,0 +1,62 @@
+﻿@model CompanyGalleryViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    @@media (min-width: 575px) {
+        .modal-content {
+            width: 100%;
+        }
+    }
+</style>
+
+@if (Model.Documents.Any())
+{
+    int index = 0;
+
+    <div class="form-group row my-2">
+        <label class="col-4 col-form-label">لینک های دانلود:</label>
+        <div class="col-8">
+            @foreach (var documentItem in Model.Documents)
+            {
+                index++;
+                <a onclick="downloadFile('@(Model.Code)', '@(documentItem.EntityName)', '@(documentItem.FileName)')" style="cursor:pointer">
+                    <span style="font-size:15px;" class="form-control-plaintext font-weight-bolder text-success">
+                        <i style="color:#1BC5BD" class="fa fa-download"></i>
+                        لینک دانلود @index
+                    </span>
+                </a>
+            }
+        </div>
+    </div>
+}
+
+else
+{
+    <div style="text-align:center" class="col-md-12">
+        <h4 class="text-muted font-weight-bolder">فایلی جهت دانلود وجود ندارد</h4>
+    </div>
+}
+
+<div class="modal-footer">
+    <button style="font-family:'Vazir'" type="button" class="btn btn-primary font-weight-bold" data-dismiss="modal">بستن</button>
+</div>
+
+<script>
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

@@ -1,0 +1,142 @@
+﻿@model AgreementViewModel
+@using VirtualExhibition.Core.DomainModels.Commudity
+@inject VirtualExhibition.UI.Helper.DateTimes.ConvertDate convertDate
+
+@{
+    ViewData["Title"] = "تفاهم نامه";
+}
+
+<section class="breadcrumb-area">
+    <div id="perticles-js"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-content">
+                    <h2 style="font-size:50px;" class="breadcrumb__title">تفاهم نامه</h2>
+                    <ul class="breadcrumb__list">
+                        <li class="active__list-item"><a href="/">صفحه اصلی</a></li>
+                        <li class="active__list-item">تایید تفاهم نامه</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="accordion-area section-padding-top padding-bottom-40px">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="accordion-wrap">
+                    <div class="faq-content">
+                        <div class="section-heading">
+                            <h5 class="section__meta"> تفاهم نامه </h5>
+                            <h2 style=" font-size: 24px;" class="section__title"> تایید تفاهم نامه ثبت نام در رویداد @Model.Title </h2>
+                        </div>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="accordion padding-top-35px" id="accordionExample">
+                        <div class="card">
+                            <div class="card-header" id="headingOne">
+                                <h2 class="mb-0">
+                                    <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                                            aria-controls="collapseOne">
+                                        برای ثبت نام در رویداد @Model.Title تفاهم نامه زیر را با دقت مطالعه کنید و ادامه دهید
+                                    </button>
+                                </h2>
+                            </div>
+                            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionExample">
+                                <div class="card-body textalign">
+                                    <br />
+                                    <strong>اهداف</strong>
+                                    <br />
+                                    <br />
+                                    1-	 توسعه بازاریابی و رونق تولید
+                                    <br />
+                                    2-	 شناسایی و نیازسنجی بازار هدف
+                                    <br />
+                                    3-	توسعه صادرات محصول
+                                    <br />
+                                    4-	 شناسایی و معرفی واحدهای صنعتی و تولیدی و خدماتی
+                                    <br />
+                                    <br />
+                                    <strong>دستورات اجرایی</strong>
+                                    <br />
+                                    <br />
+                                    براساس تکمیل فرم و ثبت اطلاعات واحدهای صنعتی  توسط واحدهای صنعتی در فرمها و سامانه مربوطه ،   در صورت رایگان نبودن هزینه های مشخص شده طبق ماده این قرار داد توسط واحد صنعتی  به حساب معرفی شده شرکت شهرکهای صنعتی واریز گردد.
+                                    <br />
+                                    <br />
+                                    <strong>موضوع تفاهم نامه</strong>
+                                    <br />
+                                    <br />
+                                    شرکت و ثبت نام واحدهای صنعتی کردستان در نمایشگاه مجازی شرکت شهرکهای صنعتی کردستان
+                                    <br />
+                                    <br />
+                                    <strong>مدت تفاهم نامه</strong>
+                                    <br />
+                                    <br />
+                                    بر اساس زمان اعلام شده از سوی شرکت شهرکهای صنعتی کردستان بصورت روزانه یا ماهانه یا سال می باشد.
+                                    <br />
+                                    <br />
+                                    <strong>شرایط فایل و عکسهای درج شده بر روی سامانه</strong>
+                                    <br />
+                                    <br />
+                                    اندازه فایل و عکس گالری : 400 در 800 پیکسل باشد
+                                    <br />
+                                    اندازه لوگو شرکت 300 در 300 پیکسل باشد
+                                    <br />
+                                    حجم فایل صوتی 10 مگابایت باشد
+                                    <br />
+                                    حجم فایل و عکس حداکثر 10 مگابایت باشد
+                                    <br />
+                                    نوع فایل صوتی mp3 باشد.
+                                    <br />
+                                    نوع فایل گالری و فایلهای قابل دانلود JPEG , JPG , PNG , PDF , TXT , DOC , DOCX
+                                    <br />
+                                    <br />
+                                    <p class="text-danger font-weight-bold">
+                                        در صورت بروز هرگونه اختلاف در خصوص انجام این تفاهم نامه مرجع صالحه مرضی الطرفین فصل الختام اختلاف خواهد بود
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <section class="package-area package-area2 section-padding-top padding-bottom-none bg-color-transparent">
+                    <div class="container">
+                        <div class="row package-content-wrap padding-top-35px">
+                            <div class="col-lg-12 col-sm-12">
+                                <div class="package-item">
+                                    <div class="package-title">
+                                        <h3 class="package__title"> مشخصات رویداد </h3>
+                                    </div>
+                                    <ul class="package-list">
+                                        <li><span class="la la-check"></span> عنوان: @Model.Title </li>
+                                        <li><span class="la la-check"></span> موضوع: @Model.Subject </li>
+                                        <li><span class="la la-calendar"></span> تاریخ پایان: <span style="color:black" class="badge badge-light">@(convertDate.ConvertMiladiToShamsi(Model.EndDate, "dd MMMM yyyy"))</span></li>
+                                        <li><span class="la la-money"></span> هزینه رویداد: @(Model.ExhibitionType == ExhibitionType.Free ? "رایگان" : "پرداخت آنلاین") </li>
+                                        @if (Model.ExhibitionType == ExhibitionType.OnlinePayment)
+                                        {
+                                            <li><span class="la la-money"></span> مبلغ قابل پرداخت:  <span style="color:white" class="badge badge-info">@Model.Price تومان</span></li>
+                                        }
+                                    </ul>
+                                    @using (Html.BeginForm())
+                                    {
+                                        @Html.HiddenFor(model => model.Id)
+                                        @Html.HiddenFor(model => model.Code)
+
+                                        <div class="package-price">
+                                            <button type="submit" class="theme-btn">تایید و ادامه</button>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>

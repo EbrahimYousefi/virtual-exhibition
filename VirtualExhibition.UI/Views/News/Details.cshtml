@@ -1,0 +1,164 @@
+﻿@model NewsDetailsViewModel
+@inject VirtualExhibition.UI.Helper.DateTimes.ConvertDate convertDate
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<link href="~/css/gallery/gallery.css" rel="stylesheet" />
+<script src="~/js/gallery/gallery.js"></script>
+
+<style>
+    .blog-content p, span {
+        text-align: justify !important;
+        font-size: 16px !important;
+        line-height: 28px !important;
+        margin-bottom: 25px !important;
+        font-family: iransans-UltraLight !important;
+        text-align: justify !important;
+    }
+</style>
+
+<section class="breadcrumb-area">
+    <div id="perticles-js"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-content">
+                    <h2 style="font-size:50px;" class="breadcrumb__title">@Model.Title</h2>
+                    <ul class="breadcrumb__list">
+                        <li class="active__list-item"><a href="/">صفحه اصلی</a></li>
+                        <li class="active__list-item">جزییات خبر</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="blog-area blog-details section-padding-top padding-bottom-40px">
+    <div class="container">
+        <div class="row blog-content-wrap">
+            <div class="col-lg-8">
+                <div class="card-item mb-0">
+                    <div class="blog-img-box">
+                        <img alt="@Model.Title" src="@Context.Request.PathBase/File/Images/News/@Model.Code/Cover/@Model.CoverImage.FileName" />
+
+                        <span class="blog__date"> <i class="la la-calendar"></i>@(convertDate.ConvertMiladiToShamsi(Model.CreatedDate, "dd MMMM yyyy"))</span>
+                    </div>
+                    <div class="blog-content">
+                        <ul class="blog__list">
+                            <li><span class="la la-user"></span>توسط  <a href="#">@Model.UserUserName</a></li>
+                            @if (!string.IsNullOrEmpty(Model.ExhibitionTitle))
+                            {
+                                string exhibitionTitle = Regex.Replace(Model.ExhibitionTitle, @"[^\w\d]", "-");
+                                exhibitionTitle = Regex.Replace(exhibitionTitle, @"\-+", "-");
+                                <li><span class="la la-tags"></span><a href="#"> مربوط به رویداد ، </a><a href='@Url.Action("Details", "Exhibition",new {exhibitionCode = Model.ExhibitionCode, title = exhibitionTitle})'> @Model.ExhibitionTitle </a></li>
+                            }
+                        </ul>
+                        <h3 class="blog__title">
+                            <a>@Model.Title</a>
+                        </h3>
+                        <div class="theme-shape"></div>
+                        <p class="blog__desc textalign">
+                            @Html.Raw(Model.Description)
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="sidebar">
+                    <div class="sidebar-widget recent-widget">
+                        <h3 class="widget__title">پست های مرتبط</h3>
+                        <div class="section-divider"></div>
+                        <div id="relatedNewsSection"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section-padding-top padding-bottom-40px">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2 style="margin-bottom: 15px;">گالری تصاویر</h2>
+                    <div class="col-lg-8 col-md-8" style="margin:0 auto">
+                        @if (Model.Documents.Count() > 0)
+                        {
+                            int dataSlide = 0, targetSlide = 0;
+                            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                                <ol class="carousel-indicators">
+                                    @foreach (var documentItem in Model.Documents)
+                                    {
+                                        if (dataSlide == 0)
+                                        {
+                                            <li data-target="#carouselExampleIndicators" data-slide-to="@(++dataSlide)" class="active"></li>
+                                        }
+                                        else
+                                        {
+                                            <li data-target="#carouselExampleIndicators" data-slide-to="@(++dataSlide)"></li>
+
+                                        }
+                                    }
+                                </ol>
+                                <div class="carousel-inner">
+                                    @foreach (var documentItem in Model.Documents)
+                                    {
+                                        @if (targetSlide == 0)
+                                        {
+                                            <div class="carousel-item active">
+                                                <img class="d-block w-100" alt="@Model.Title" src="@Context.Request.PathBase/File/Images/News/@Model.Code/Zoom/@documentItem.FileName" />
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="carousel-item">
+                                                <img class="d-block w-100" alt="@Model.Title" src="@Context.Request.PathBase/File/Images/News/@Model.Code/Zoom/@documentItem.FileName" />
+                                            </div>
+                                        }
+                                        targetSlide++;
+                                    }
+                                </div>
+                                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="sr-only">قبلی</span>
+                                </a>
+                                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="sr-only">بعدی</span>
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-md-12">
+                                <div class="col-md-12" style="text-align:center">
+                                    <span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="6em" height="6em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M18 7V4h1c.55 0 1-.45 1-1s-.45-1-1-1H5c-.55 0-1 .45-1 1s.45 1 1 1h1v3c0 2.09 1.07 3.93 2.69 5A5.983 5.983 0 0 0 6 17v3H5c-.55 0-1 .45-1 1s.45 1 1 1h14c.55 0 1-.45 1-1s-.45-1-1-1h-1v-3c0-2.09-1.07-3.93-2.69-5A5.983 5.983 0 0 0 18 7zm-2 10v3H8v-3c0-2.21 1.79-4 4-4s4 1.79 4 4zm0-10c0 2.21-1.79 4-4 4S8 9.21 8 7V4h8v3z" fill="#626262" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    </span>
+                                </div>
+                                <h2 style="text-align:center;color:#626262">
+                                    گالری تصاویر خالی است
+                                </h2>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        loadRelatedNewsList();
+    });
+
+    function loadRelatedNewsList() {
+        var code = '@(Model.Code)'
+        var url = `/News/RelatedNews?newsCode=${code}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#relatedNewsSection").html(data);
+        }, "#relatedNewsSection");
+    }
+</script>

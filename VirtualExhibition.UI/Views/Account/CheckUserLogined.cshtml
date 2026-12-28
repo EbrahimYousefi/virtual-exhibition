@@ -1,0 +1,36 @@
+﻿@model CheckUserLoginedViewModel
+
+@{
+    Layout = null;
+}
+
+@if (Model.IsLogin)
+{
+    <a href="#">
+        <i class="la la-user"></i>
+        سلام @Model.UserName
+    </a>
+    <ul class="dropdown-menu-item">
+        <li>
+            <a href="@(Model.AccountLink)">
+                <i class="la la-dashboard"></i>
+                مشاهده پروفایل
+            </a>
+        </li>
+        <li>
+            <a href="/Account/SignOut">
+                <i class="la la-sign-out"></i>
+                خروج
+            </a>
+        </li>
+    </ul>
+}
+
+else
+{
+    <a href="/Account/Login">
+        <i></i>
+        ورود
+    </a>
+}
+

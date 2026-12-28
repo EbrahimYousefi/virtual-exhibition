@@ -1,0 +1,190 @@
+﻿@model HallOptionViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    .new-screenshot-locat {
+        background: rgba(0,0,0,0.9);
+        color: white;
+        font-weight: bolder;
+        border: 1px solid gray;
+        display: block;
+        border-radius: 10px;
+        font-family: Vazir !important;
+    }
+
+    tbody {
+        color: white;
+        font-size: 14px;
+        font-family: Vazir !important;
+    }
+
+    #table-div-center {
+        text-align: -webkit-center !important;
+    }
+
+    @@media only screen and (max-width: 495px) {
+        tbody {
+            color: white;
+            font-size: 10px;
+            font-family: Vazir !important;
+        }
+    }
+
+    @@media only screen and (max-width: 390px) {
+        tbody {
+            color: white;
+            font-size: 9px;
+            font-family: Vazir !important;
+        }
+    }
+
+    @@media only screen and (max-width: 362px) {
+        tbody {
+            color: white;
+            font-size: 8px;
+            font-family: Vazir !important;
+        }
+    }
+
+    @@media only screen and (max-width: 335px) {
+        tbody {
+            color: white;
+            font-size: 7px;
+            font-family: Vazir !important;
+        }
+    }
+
+    @@media only screen and (max-width: 315px) {
+        tbody {
+            color: white;
+            font-size: 6px;
+            font-family: Vazir !important;
+        }
+    }
+</style>
+
+<li style=" margin-top: 40px;">
+    <div id="table-div-center" style="margin-right: -25px;">
+        <table>
+            <tbody>
+                <tr>
+                    <td>
+                        <br />
+                        <br />
+                    </td>
+                    <td style="text-align: center">
+                        @if (Model.HasUpHall)
+                        {
+                            <a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.UpHallCode})'>
+                                <span style="color:white">
+                                    <strong class="current-move-strong">حرکت به سمت غرفه @Model.UpHallCode</strong> <i style="color: yellow" class="fa fa-arrow-alt-circle-up"></i>
+                                </span>
+                                <br />
+                                @if (!string.IsNullOrEmpty(Model.UpHallCompanyName))
+                                {
+                                    <span style="color: white; font-size: 8px; text-align: center;font-weight: bold;">
+                                        @Model.UpHallCompanyName
+                                    </span>
+                                }
+                            </a>
+                        }
+                    </td>
+                    <td>
+                        <br />
+                        <br />
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td style="text-align: center; font-size: smaller;">
+                        <span class="blink" style="color: white;">
+                            <strong class="current-move-strong">موقعیت فعلی شما (غرفه @Model.CurrentHallCode)</strong> <i style="color: red; transform: rotate(-45deg)" class="fa fa-location-arrow"></i>
+                        </span>
+                        <br />
+                        @if (!string.IsNullOrEmpty(Model.CurrentHallCompanyName))
+                        {
+                            <span style="color: white; font-size: 8px; text-align: center;font-weight: bold;">
+                                @Model.CurrentHallCompanyName
+                            </span>
+                        }
+                    </td>
+                    <td>
+                        <br class="currnt-br-strong" />
+                        <br class="currnt-br-strong" />
+                    </td>
+                </tr>
+                <tr>
+                    <td style="text-align: center">
+                        @if (Model.HasRightHall)
+                        {
+                            <a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.RightHallCode})'>
+                                <span style="color:white">
+                                    <strong class="current-move-strong">حرکت به سمت غرفه @Model.RightHallCode</strong> <i style="color: yellow" class="fa fa-arrow-alt-circle-right"></i>
+                                </span>
+                                <br />
+                                @if (!string.IsNullOrEmpty(Model.RightHallCompanyName))
+                                {
+                                    <span style="color: white; font-size: 8px; text-align: center;font-weight: bold;">
+                                        @Model.RightHallCompanyName
+                                    </span>
+                                }
+                            </a>
+                        }
+                    </td>
+                    <td>
+                        <br class="currnt-br-strong" />
+                        <br class="currnt-br-strong" />
+                    </td>
+                    <td style="text-align: center">
+                        @if (Model.HasLeftHall)
+                        {
+                            <a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.LeftHallCode})'>
+                                <span style="color:white">
+                                    <strong class="current-move-strong">حرکت به سمت غرفه @Model.LeftHallCode</strong> <i style="color: yellow" class="fa fa-arrow-alt-circle-left"></i>
+                                </span>
+                                <br />
+                                @if (!string.IsNullOrEmpty(Model.LeftHallCompanyName))
+                                {
+                                    <span style="color: white; font-size: 8px; text-align: center;font-weight: bold;">
+                                        @Model.LeftHallCompanyName
+                                    </span>
+                                }
+                            </a>
+                        }
+
+                        <br class="currnt-br-strong" />
+                        <br class="currnt-br-strong" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <br />
+                        <br />
+                    </td>
+                    <td style="text-align: center">
+                        @if (Model.HasDownHall)
+                        {
+                            <a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.DownHallCode})'>
+                                <span style="color:white">
+                                    <strong class="current-move-strong">حرکت به سمت غرفه @Model.DownHallCode</strong> <i style="color: yellow" class="fa fa-arrow-alt-circle-up"></i>
+                                </span>
+                                <br />
+                                @if (!string.IsNullOrEmpty(Model.DownHallCompanyName))
+                                {
+                                    <span style="color: white; font-size: 8px; text-align: center;font-weight: bold;">
+                                        @Model.DownHallCompanyName
+                                    </span>
+                                }
+                            </a>
+                        }
+                    </td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</li>

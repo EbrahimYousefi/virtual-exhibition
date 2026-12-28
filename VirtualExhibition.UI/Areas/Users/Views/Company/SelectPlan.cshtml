@@ -1,0 +1,112 @@
+﻿@model SelectPlanViewModel
+
+@{
+    Layout = "~/Areas/Users/Views/Shared/_UserLayout.cshtml";
+}
+
+<style>
+    .text-highlight {
+        color: #ff9800 !important;
+        text-decoration: underline !important;
+    }
+
+    table td, table th {
+        white-space: nowrap;
+    }
+</style>
+
+<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+    <div class="d-flex flex-column-fluid">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-8 order-2 order-xxl-1">
+                    <div class="card card-custom card-stretch gutter-b">
+                        <div class="card-header border-0 pt-5 bg-light">
+                            <h3 class="card-title align-items-start flex-column">
+                                <span class="card-label font-weight-bolder text-dark">
+                                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 32 32"><path d="M8 26H4a2.002 2.002 0 0 1-2-2v-4h2v4h4z" fill="#3699FF" /><path d="M2 12h2v4H2z" fill="#3699FF" /><path d="M26 8h-2V4h-4V2h4a2.002 2.002 0 0 1 2 2z" fill="#3699FF" /><path d="M12 2h4v2h-4z" fill="#3699FF" /><path d="M4 8H2V4a2.002 2.002 0 0 1 2-2h4v2H4z" fill="#3699FF" /><path d="M27 32a.997.997 0 0 1-.707-.293l-6.138-6.138l-3.323 4.986a1 1 0 0 1-1.79-.268l-6-20a1 1 0 0 1 1.245-1.245l20 6a1 1 0 0 1 .268 1.79l-4.986 3.323l6.138 6.138a1 1 0 0 1 0 1.414l-4 4A.997.997 0 0 1 27 32zm0-2.414L29.586 27l-7.155-7.155l5.246-3.498l-16.185-4.855l4.855 16.185l3.498-5.246z" fill="#3699FF" /><rect x="0" y="0" width="32" height="32" fill="rgba(0, 0, 0, 0)" /></svg>
+                                    انتخاب غرفه
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            @using (Html.BeginForm())
+                            {
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-9">
+                                                <label class="col-form-label text-left col-lg-12 col-sm-12">غرفه خود را انتخاب کنید</label>
+                                            </div>
+                                            <div class="col-md-3">
+                                                @if (Model.Plan != null)
+                                                {
+                                                    <button type="button" onclick="viewPlanEnvironment('@(Model.Plan.Code)')" class="btn btn-success">مشاهد غرفه پیش فرض</button>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                <div style="max-height: 500px; overflow:auto;" class="table-responsive">
+                                                    <table class="table table-head-custom table-vertical-center" id="kt_advance_table_widget_1">
+                                                        <thead>
+                                                            <tr class="text-left">
+                                                                <th>تصویر غرفه</th>
+                                                                <th>عنوان غرفه</th>
+                                                                <th>مشاهد محیط غرفه</th>
+                                                                <th></th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @if (Model.PlansList.Any())
+                                                            {
+                                                                foreach (var item in Model.PlansList)
+                                                                {
+                                                                    <tr style="@(Model.Plan != null && Model.Plan.Code == item.Code ? "background-color: #DCDCDC;" : "")">
+                                                                        <td>
+                                                                            <div class="symbol symbol-50 symbol-light mt-1">
+                                                                                <span class="symbol-label">
+                                                                                    <img class="h-100 align-self-end" src="~/models/Plan/plan@(item.Code).png" />
+                                                                                </span>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <span class="font-weight-bolder font-size-md text-primary">@item.Title</span>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a onclick="viewPlanEnvironment('@(item.Code)')" class="text-highlight text-hover-primary mb-1 font-size-md" style="cursor:pointer">پیش نمایش</a>
+                                                                        </td>
+                                                                        <td>
+                                                                            @if (Model.Plan != null && Model.Plan.Code == item.Code)
+                                                                            {
+                                                                                <span class="font-weight-bolder font-size-md text-success">غرفه پیش فرض <i style="color: green; font-size: 17px;" class="fa fa-check-circle"></i></span>
+                                                                                
+                                                                            }
+                                                                        </td>
+                                                                    </tr>
+                                                                }
+                                                            }
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function viewPlanEnvironment(code) {
+        var url = `/Users/Company/ViewPlanEnvironment?code=${code}`;
+        window.location.href = url;
+    }
+</script>

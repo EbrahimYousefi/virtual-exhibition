@@ -1,0 +1,61 @@
+﻿@model Guid
+
+@{
+    ViewData["Title"] = "Index";
+
+    if (Model != null && Model != Guid.Empty)
+    {
+        Layout = null;
+    }
+
+    else
+    {
+        Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var userGridUrl = Url.Action("List", "User", new { @exhibitionId = Model });}
+@(Html.Agrin2().Grid<UserViewModelList>("userGrid", url: userGridUrl, gridTitle:"لیست کاربران", initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddUserDialog();
+        Agrin2.View.Search("#userGrid", "initiateUserGrid");
+        initiateUserGrid();
+    })
+
+    function bindAddUserDialog() {
+        $("#userGrid").find("[name='btnNewRecord']").click(function () {
+            Agrin2.View.LoadModal("/Admin/User/Create", 'ایجاد کاربر', "updateUserModal", "xl");
+        });
+    }
+
+    function loadEditUserDialog(id) {
+        Agrin2.View.LoadModal("/Admin/User/Edit/" + id, 'ویرایش کاربر', "updateUserModal", "xl");
+    }
+
+    function afterSaveUser(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+            Agrin2.View.CloseModal("updateUserModal");
+            userGrid.InitialAndGetCountTogether();
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+
+    function initiateUserGrid(data) {
+        if (data) {
+            userGrid.filterParameters = data;
+        }
+        else {
+            userGrid.filterParameters = "";
+        }
+        userGrid.isGetAndInitiateTogether = true;
+        userGrid.PageNumber = 1;
+        userGrid.InitialAndGetCountTogether();
+    }
+</script>

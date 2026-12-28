@@ -1,0 +1,617 @@
+﻿@model HallViewModel
+
+@{
+    ViewData["Title"] = "بازدید از سالن های نمایشگاه";
+    Layout = "~/Views/Shared/_PlanLayout.cshtml";
+}
+
+<style>
+    a:not([href]):hover {
+        color: white !important;
+        text-decoration: none;
+    }
+
+    .action-bar a:hover .tooltip {
+        opacity: 1;
+        color: white !important;
+    }
+
+    .up-down-span-button {
+        right: 68px;
+        text-align: center;
+        display: none;
+        position: fixed;
+    }
+
+    .right-span-button {
+        bottom: 114px;
+        right: 10px;
+        text-align: center;
+        display: none;
+        position: fixed;
+    }
+
+    .left-span-button {
+        bottom: 114px;
+        right: 124px;
+        text-align: center;
+        display: none;
+        position: fixed;
+    }
+
+    .double-bounce1, .double-bounce2 {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    @@media only screen and (max-width: 1001px) {
+        #hallGuidSpanBtnLink {
+            display: none !important;
+        }
+    }
+</style>
+
+<div id="showExhibitionCompanyList" style="display: none;">
+    <ul class="company-box">
+        <li>
+            <input type="text" id="company-search-input" class="form-control search-input-com" placeholder="نام شرکت مورد نظر را وارد کنید" />
+        </li>
+    </ul>
+
+    <ul class="company-box" id="company_list_ul"></ul>
+</div>
+
+<div id="halGuidSection" style="display: none;">
+    <ul class="company-box" style=" height: 250px; bottom: 0px;" id="hall_guid_ul"></ul>
+</div>
+
+<div id="allHallGuidSection" style="display: none;">
+    <ul class="company-box" style="width: 95% !important" id="all_hall_guid_ul"></ul>
+</div>
+
+<a id="hallGuidSpanBtnLink">
+    <span id="hallGuidSpanBtn" onclick="showAllHallGuidSection('@(Model.Code)')" style="top: 10px;left:20px;" class="screenshot blink">راهنمای گردش در سالن <i style="color: yellow; font-size: 13px;" class="fa fa-question"></i></span>
+</a>
+
+<ul id="action-bar-clearfix-ul" class="action-bar clearfix">
+
+    <li>
+        <a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.Code != 50 ? Model.Code + 1 : 1})' class="like">
+            <span class="fa fa-forward"></span>
+            <span class="tooltip">حرکت رو به جلو</span>
+        </a>
+    </li>
+
+    @if (Model.HallPlanCompany != null)
+    {
+        string title = Regex.Replace(Model.HallPlanCompany.CompanyName, @"[^\w\d]", "-");
+        title = Regex.Replace(title, @"\-+", "-");
+
+        <li>
+            <a href='@Url.Action("ShowPlan", "Exhibition",new {code = Model.HallPlanCompany.CompanyCode, title = title})' class="favourite">
+                <span class="fa fa-store"></span>
+                <span class="tooltip">ورود به غرفه</span>
+            </a>
+        </li>
+    }
+
+    else
+    {
+        <li>
+            <a href='@Url.Action("ShowPlanWithoutCompany", "Exhibition", new { Area = "", planCode = Model.PlanCode})' class="favourite">
+                <span class="fa fa-store"></span>
+                <span class="tooltip">ورود به غرفه</span>
+            </a>
+        </li>
+    }
+
+    <li>
+        <a onclick="showExhibitionCompanyList()" class="comment">
+            <span id="search-icon" class="fa fa-search"></span>
+            <span id="search-tooltip" class="tooltip">لیست شرکت ها</span>
+        </a>
+    </li>
+
+    <li>
+        <a id="automaticRender" class="comment">
+            <span id="eyeIcon" class="fa fa-eye-slash"></span>
+            <span id="eyeTitle" class="tooltip">چرخش اتوماتیک</span>
+        </a>
+    </li>
+
+    <li>
+        <a href='@Url.Action("StartTour", "Home")' class="comment">
+            <span class="fa fa-home"></span>
+            <span class="tooltip">خروج</span>
+        </a>
+    </li>
+
+    <li>
+        <a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.Code != 1 ? Model.Code - 1 : 50})' id="backwardBtn" class="share">
+            <span class="fa fa-backward"></span>
+            <span class="tooltip">حرکت رو به عقب</span>
+        </a>
+    </li>
+
+</ul>
+
+<div id="enterPlanDivSection">
+    @if (Model.HallPlanCompany != null)
+    {
+        string title = Regex.Replace(Model.HallPlanCompany.CompanyName, @"[^\w\d]", "-");
+        title = Regex.Replace(title, @"\-+", "-");
+
+        <a href='@Url.Action("ShowPlan", "Exhibition",new {code = Model.HallPlanCompany.CompanyCode, title = title})' style="display:none" id="enterPlanBtn" class="flasher-btn">
+            <div class="double-bounce1 "></div>
+            <div class="double-bounce2 "></div>
+            <div class="poi-tooltip"><p class="tooltip_text middle">@Model.HallPlanCompany.CompanyName</p></div>
+        </a>
+    }
+
+    else
+    {
+        <a href='@Url.Action("ShowPlanWithoutCompany", "Exhibition", new { Area = "", planCode = Model.PlanCode})' style="display:none" id="enterPlanBtn" class="flasher-btn">
+            <div class="double-bounce1 "></div>
+            <div class="double-bounce2 "></div>
+            <div class="poi-tooltip"><p class="tooltip_text middle">ورود به غرفه</p></div>
+        </a>
+    }
+
+    @if (Model.HallOption.HasReversePlan)
+    {
+        if (Model.ReverseHallPlanCompany != null)
+        {
+            string title = Regex.Replace(Model.ReverseHallPlanCompany.CompanyName, @"[^\w\d]", "-");
+            title = Regex.Replace(title, @"\-+", "-");
+
+            <a href='@Url.Action("ShowPlan", "Exhibition",new {code = Model.ReverseHallPlanCompany.CompanyCode, title = title})' style="display:none" id="enterReversePlanBtn" class="flasher-btn">
+                <div class="double-bounce1 "></div>
+                <div class="double-bounce2 "></div>
+                <div class="poi-tooltip"><p class="tooltip_text middle">@Model.ReverseHallPlanCompany.CompanyName</p></div>
+            </a>
+        }
+
+        else
+        {
+            <a href='@Url.Action("ShowPlanWithoutCompany", "Exhibition", new { Area = "", planCode = Model.HallOption.ReversePlanCode})' style="display:none" id="enterReversePlanBtn" class="flasher-btn">
+                <div class="double-bounce1 "></div>
+                <div class="double-bounce2 "></div>
+                <div class="poi-tooltip"><p class="tooltip_text middle">ورود به غرفه</p></div>
+            </a>
+        }
+    }
+</div>
+
+<script type="module">
+    import * as THREE from 'https://threejsfundamentals.org/threejs/resources/threejs/r127/build/three.module.js';
+    import { OrbitControls } from 'https://threejsfundamentals.org/threejs/resources/threejs/r127/examples/jsm/controls/OrbitControls.js';
+
+    var camera, scene, renderer, controls, hallName;
+
+    var isUserInteracting = false, onPointerDownPointerX, onPointerDownPointerY, onPointerDownLon, onPointerDownLat,
+        lon = 0,
+        lat = 0,
+        phi = 0, theta = 0, count = 0, isautomaticRender = false, isLoaded = false, canUseArrowKeyBoard = false;
+
+    var xSpeed = 5;
+    var ySpeed = 5;
+
+    hallName = "hall" + @(Model.Code);
+
+    var planButton = document.getElementById("enterPlanBtn");
+    var reversePlanButton = document.getElementById("enterReversePlanBtn");
+
+    var automaticButton = document.getElementById("automaticRender");
+
+    if (automaticButton) {
+        automaticButton.addEventListener("click", function () {
+            automaticRender(this);
+        });
+    }
+
+    init();
+    animate();
+
+    function init() {
+        var container, mesh;
+
+        container = document.getElementById('container');
+
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
+        camera.target = new THREE.Vector3(0, 0, 0);
+
+        camera.position.x = '@(Model.StartX)';
+        camera.position.y = '@(Model.StartY)';
+        camera.position.z = '@(Model.StartZ)';
+
+        scene = new THREE.Scene();
+
+        //Loading...
+        var sound = document.getElementById("sound1");
+
+        const manager = new THREE.LoadingManager();
+        manager.onStart = function (url, itemsLoaded, itemsTotal) {
+
+            if (sound) {
+                sound.muted = true;
+                sound.pause();
+            }
+
+            $("body").preloader();
+            showPreLoaderText();
+        };
+
+        manager.onLoad = function () {
+            $("body").preloader('remove');
+            isLoaded = true
+
+            if (sound) {
+                sound.muted = false;
+                sound.play();
+            }
+
+            showHallGuidSection();
+        };
+
+
+        manager.onProgress = function (url, itemsLoaded, itemsTotal) {
+            $("body").preloader();
+            showPreLoaderText();
+        };
+
+        manager.onError = function (url) {
+            $("body").preloader();
+            showPreLoaderText();
+        };
+
+        //Loading...
+
+        var geometry = new THREE.SphereGeometry(500, 60, 40);
+        geometry.scale(- 1, 1, 1);
+
+        var material = new THREE.MeshBasicMaterial({
+            map: new THREE.TextureLoader(manager).load(`../../models/Hall/${hallName}.png`)
+        });
+
+        mesh = new THREE.Mesh(geometry, material);
+
+        scene.add(mesh);
+
+        renderer = new THREE.WebGLRenderer();
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        container.appendChild(renderer.domElement);
+
+        controls = new OrbitControls(camera, renderer.domElement);
+
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+
+        controls.screenSpacePanning = false
+
+        controls.enableKeys = true;
+
+        controls.listenToKeyEvents(window);
+
+        controls.enablePan = false;
+
+        controls.maxPolarAngle = Math.PI;
+        controls.enableZoom = true;
+        controls.minDistance = 0;
+        controls.maxDistance = 200;
+        controls.target.set(10, -3, 45);
+
+        controls.keys = {
+            LEFT: 'ArrowLeft',
+            UP: 'ArrowUp',
+            RIGHT: 'ArrowRight',
+            BOTTOM: 'ArrowDown'
+        }
+
+        controls.target0 = controls.target.clone();
+        controls.position0 = controls.object.position.clone();
+        controls.zoom0 = controls.object.zoom
+
+        document.addEventListener('mousedown', onDocumentMouseDown, false);
+        document.addEventListener('mousemove', onDocumentMouseMove, false);
+        document.addEventListener('mouseup', onDocumentMouseUp, false);
+        document.addEventListener('wheel', onDocumentMouseWheel, false);
+
+        document.addEventListener('keyup', onDocumentKeyUp, false);
+
+        document.addEventListener('dragover', function (event) {
+
+            //event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+
+        }, false);
+
+        document.addEventListener('dragenter', function (event) {
+
+            document.body.style.opacity = 0.5;
+
+        }, false);
+
+        document.addEventListener('dragleave', function (event) {
+
+            document.body.style.opacity = 1;
+
+        }, false);
+
+        document.addEventListener('drop', function (event) {
+
+            //event.preventDefault();
+
+            var reader = new FileReader();
+            reader.addEventListener('load', function (event) {
+
+                material.map.image.src = event.target.result;
+                material.map.needsUpdate = true;
+
+            }, false);
+            reader.readAsDataURL(event.dataTransfer.files[0]);
+
+            document.body.style.opacity = 1;
+
+        }, false);
+
+        window.addEventListener('resize', onWindowResize, false);
+    }
+
+    function onWindowResize() {
+
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+    }
+
+    function onDocumentMouseDown(event) {
+        //event.preventDefault();
+
+        isUserInteracting = true;
+
+        onPointerDownPointerX = event.clientX;
+        onPointerDownPointerY = event.clientY;
+
+        onPointerDownLon = lon;
+        onPointerDownLat = lat;
+    }
+
+    function onDocumentMouseMove(event) {
+        if (isUserInteracting === true) {
+            lon = (onPointerDownPointerX - event.clientX) * 0.1 + onPointerDownLon;
+            lat = (event.clientY - onPointerDownPointerY) * 0.1 + onPointerDownLat;
+        }
+    }
+
+    function onDocumentMouseUp(event) {
+        isUserInteracting = false;
+    }
+
+    function onDocumentMouseWheel(event) {
+
+        const fov = camera.fov + event.deltaY * 0.05;
+
+        camera.fov = THREE.MathUtils.clamp(fov, 10, 75);
+
+        camera.updateProjectionMatrix();
+    }
+
+    function onDocumentKeyUp(event) {
+
+        var hasUp = '@(Model.HallOption.HasUpHall == true ? "hasUp" : "notHasUp")';
+        var hasDown = '@(Model.HallOption.HasDownHall == true ? "hasDown" : "notHasDown")';
+        var hasRight = '@(Model.HallOption.HasRightHall == true ? "hasRight" : "notHasRight")';
+        var hasLeft = '@(Model.HallOption.HasLeftHall == true ? "hasLeft" : "notHasLeft")';
+
+        if (event.keyCode == 38) {
+            if (hasUp == 'hasUp' && canUseArrowKeyBoard) {
+                var hallCode = '@(Model.HallOption.UpHallCode)';
+                var url = "@(Html.Raw(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = "-1"})))";
+                url = url.replace("-1", hallCode);
+                window.location.href = url;
+            }
+        }
+
+        if (event.keyCode == 40) {
+            if (hasDown == 'hasDown' && canUseArrowKeyBoard) {
+                var hallCode = '@(Model.HallOption.DownHallCode)';
+                var url = "@(Html.Raw(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = "-1"})))";
+                url = url.replace("-1", hallCode);
+                window.location.href = url;
+            }
+        }
+
+        if (event.keyCode == 39) {
+            if (hasRight == 'hasRight' && canUseArrowKeyBoard) {
+                var hallCode = '@(Model.HallOption.RightHallCode)';
+                var url = "@(Html.Raw(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = "-1"})))";
+                url = url.replace("-1", hallCode);
+                window.location.href = url;
+            }
+        }
+
+        if (event.keyCode == 37) {
+            if (hasLeft == 'hasLeft' && canUseArrowKeyBoard) {
+                var hallCode = '@(Model.HallOption.LeftHallCode)';
+                var url = "@(Html.Raw(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = "-1"})))";
+                url = url.replace("-1", hallCode);
+                window.location.href = url;
+            }
+        }
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        update();
+    }
+
+    function update() {
+
+        if (isUserInteracting === false) {
+            lon += .06;
+        }
+
+        if (isautomaticRender) {
+            lat = Math.max(-85, Math.min(85, lat));
+            phi = THREE.Math.degToRad(90 - lat);
+            theta = THREE.Math.degToRad(lon);
+            camera.position.x = 100 * Math.sin(phi) * Math.cos(theta);
+            camera.position.y = 100 * Math.cos(phi);
+            camera.position.z = 100 * Math.sin(phi) * Math.sin(theta);
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+        else {
+            lat = Math.max(- 85, Math.min(85, lat));
+            phi = THREE.Math.degToRad(90 - lat);
+            theta = THREE.Math.degToRad(lon);
+
+            renderer.render(scene, camera);
+        }
+
+        checkShowPlanButton();
+    }
+
+    function automaticRender(e) {
+        count += 1;
+
+        var eyeIcon = document.getElementById("eyeIcon");
+        var eyeTitle = document.getElementById("eyeTitle");
+
+        if ((count % 2) == 0) {
+
+            eyeIcon.classList.replace("fa-eye-slash", "fa-eye");
+            eyeTitle.innerText = "توقف چرخش";
+            isautomaticRender = true;
+        }
+        else {
+            eyeIcon.classList.replace("fa-eye", "fa-eye-slash");
+            eyeTitle.innerText = "چرخش اتوماتیک";
+            isautomaticRender = false;
+        }
+    }
+
+    function checkShowPlanButton() {
+        if (camera.position.x > '@(Model.MinX + 20)' && camera.position.x <= '@(Model.MaxX)' && camera.position.y > '@(Model.MinY)' && camera.position.y <= '@(Model.MaxY)' && camera.position.z > '@(Model.MinZ)' && camera.position.z <= '@(Model.MaxZ)' && isLoaded == true) {
+            showPlanButton();
+        }
+        else {
+            hiddenPlanButton();
+        }
+
+        if (camera.position.x <= '@(-Model.MinX + 20)' && camera.position.x > '@(-Model.MaxX)' && camera.position.y > '@(Model.MinY)' && camera.position.y <= '@(Model.MaxY)' && camera.position.z > '@(Model.MinZ)' && camera.position.z <= '@(Model.MaxZ)' && isLoaded == true) {
+            showReversePlanButton();
+        }
+        else {
+            hideReversePlanButton();
+        }
+    }
+
+    function showPlanButton() {
+        planButton.style.display = "block";
+    }
+
+    function showReversePlanButton() {
+        if (reversePlanButton) {
+            reversePlanButton.style.display = "block";
+        }
+    }
+
+    function hiddenPlanButton(){
+        planButton.style.display = "none";
+    }
+
+    function hideReversePlanButton() {
+        if (reversePlanButton) {
+            reversePlanButton.style.display = "none";
+        }
+    }
+
+    function showPreLoaderText() {
+        var spanLoaderText = document.createElement("span");
+        spanLoaderText.innerHTML = "در حال بارگزاری فایل لطفا منتظر بمانید...";
+        spanLoaderText.className += 'preloader-text';
+
+        var preloaderContainer = document.getElementsByClassName("preloader-container")[0];
+        if (preloaderContainer && preloaderContainer != null) {
+            preloaderContainer.appendChild(spanLoaderText);
+        }
+    }
+</script>
+
+<script>
+    var currentHallCode = '@(Model.Code)';
+    var allHallGuidCounter = 0;
+
+    function showHallGuidSection() {
+        $("#halGuidSection").show();
+        loadHallGuid();
+    }
+
+    function loadHallGuid() {
+        var url = `/Exhibition/ShowHallGuid?hallCode=${currentHallCode}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#hall_guid_ul').html(data);
+        }, "body");
+    }
+
+    function showAllHallGuidSection(hallCode) {
+        allHallGuidCounter = allHallGuidCounter + 1;
+
+        var planButton = document.getElementById("enterPlanDivSection");
+
+        var hallGuidSpanButton = document.getElementById("hallGuidSpanBtnLink");
+
+        var actionBarClearfixUl = document.getElementById("action-bar-clearfix-ul");
+
+        if (allHallGuidCounter % 2 == 0) {
+
+            $("#allHallGuidSection").hide();
+
+            $("#halGuidSection").show();
+
+            planButton.style.display = "block";
+            actionBarClearfixUl.style.display = "block";
+
+            var appBanners = document.getElementsByClassName('screenshot');
+
+            for (var i = 0; i < appBanners.length; i++) {
+                appBanners[i].style.display = 'block';
+            }
+
+            hallGuidSpanButton.style.display = 'block';
+        }
+        else {
+            $("#showExhibitionCompanyList").hide();
+
+            $("#halGuidSection").hide();
+
+            $("#allHallGuidSection").show();
+
+            planButton.style.display = "none";
+            actionBarClearfixUl.style.display = "none";
+
+            var appBanners = document.getElementsByClassName('screenshot');
+
+            for (var i = 0; i < appBanners.length; i++) {
+                appBanners[i].style.display = 'none';
+            }
+
+            hallGuidSpanButton.style.display = 'none';
+
+            loadAllHallGuid(hallCode);
+        }
+    }
+
+    function loadAllHallGuid(hallCode) {
+        var url = `/Exhibition/ShowAllHallGuid?hallCode=${hallCode}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $('#all_hall_guid_ul').html(data);
+        }, "body");
+    }
+</script>

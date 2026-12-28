@@ -1,0 +1,224 @@
+﻿@model ExhibitionDetailsViewModel
+@using VirtualExhibition.Core.DomainModels.Commudity
+@inject VirtualExhibition.UI.Helper.DateTimes.ConvertDate convertDate
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<style>
+    .session-content p, span {
+        text-align: justify !important;
+        font-size: 16px !important;
+        line-height: 28px !important;
+        margin-bottom: 25px !important;
+        font-family: iransans-UltraLight !important;
+        text-align: justify !important;
+    }
+
+    .row-centered {
+        text-align: center;
+        margin-right: 5px;
+        margin-top: 50px;
+        margin-bottom: 15px;
+    }
+
+    .col-centered {
+        display: inline-block;
+        float: none;
+        text-align: left;
+        margin-right: -4px;
+    }
+</style>
+
+<section class="breadcrumb-area">
+    <div id="perticles-js"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-content">
+                    <h2 style="font-size:50px;" class="breadcrumb__title">@Model.Title</h2>
+                    <ul class="breadcrumb__list">
+                        <li class="active__list-item"><a href="/">صفحه اصلی</a></li>
+                        <li class="active__list-item">جزییات رویداد</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="team-detail-area section-padding-top padding-bottom-10px">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="team-single-img">
+                    <img alt="@Model.Title" src="@Context.Request.PathBase/File/Images/Exhibition/@Model.Code/Cover/@Model.CoverImage.FileName" class="team__img" />
+                </div>
+                <div class="row row-centered">
+                    <div class="col-md-12 col-centered">
+                        @if (Model.EndDate > DateTime.Now && Model.StartDate < DateTime.Now)
+                        {
+                            <div class="button-shared text-center" style="text-align:center">
+                                <a href='@Url.Action("ShowHall", "Exhibition", new {hallCode = 1})' class="theme-btn rounded-radius">  ورود بازدید کننده به سالن </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="team-single-content">
+                    <h3 class="team-single__title">@Model.Title</h3>
+                    <div class="tsd-box row">
+                        <div class="col-lg-6">
+                            <div class="author-content">
+                                <h3 class="team-single__title"> مشخصات رویداد </h3>
+                                <ul class="section-list">
+                                    <li><span class="la la-caret-left"></span> موضوع: @Model.Subject </li>
+                                    <li><span class="la la-caret-left"></span> تاریخ شروع رویداد: <span style="color:black" class="badge badge-light">@(convertDate.ConvertMiladiToShamsi(Model.StartDate, "dd MMMM yyyy"))</span> </li>
+                                    <li><span class="la la-caret-left"></span> تاریخ پایان رویداد: <span style="color:black" class="badge badge-light">@(convertDate.ConvertMiladiToShamsi(Model.EndDate, "dd MMMM yyyy"))</span> </li>
+                                    <li>
+                                        <span class="la la-caret-left"></span>
+                                        وضعیت رویداد
+                                        @if (Model.EndDate < DateTime.Now)
+                                        {
+                                            <span style="color:white" class="badge badge-danger">پایان یافته</span>
+                                        }
+                                        else if (Model.EndDate > DateTime.Now && Model.StartDate < DateTime.Now)
+                                        {
+                                            <span style="color:white" class="badge badge-success">در حال برگزاری</span>
+                                        }
+                                        else if (Model.StartDate > DateTime.Now)
+                                        {
+                                            <span style="color:white" class="badge badge-info">شروع نشده</span>
+                                        }
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="author-content education-detail">
+                                <h3 class="team-single__title"> ثبت نام در رویداد</h3>
+                                <ul class="section-list">
+                                    <li>
+                                        <span class="la la-caret-left"></span>
+                                        هزینه رویداد
+                                        @if (Model.ExhibitionType == ExhibitionType.Free)
+                                        {
+                                            <span style="color:white" class="badge badge-success">رایگان</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color:white" class="badge badge-primary">پرداخت آنلاین</span>
+                                        }
+                                    </li>
+                                    <li>
+                                        <span class="la la-caret-left"></span>
+                                        مبلغ قابل پرداخت
+                                        @if (Model.ExhibitionType == ExhibitionType.Free)
+                                        {
+                                            <span style="color:white" class="badge badge-success">بدون هرینه</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color:white" class="badge badge-primary">@Model.Price تومان</span>
+                                        }
+                                    </li>
+                                    @if (Model.EndDate > DateTime.Now && Model.StartDate < DateTime.Now)
+                                    {
+                                        <li>
+                                            <span class="la la-caret-left"></span>
+                                            ثبت نام واحد صنعتی
+                                            <div class="button-shared text-center" style="text-align:center">
+                                                <a href='@Url.Action("Agreement", "Account",new {exhibitionCode = Model.Code})' class="theme-btn-new rounded-radius">  ثبت نام واحد صنعتی </a>
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="session-content" style="text-align:justify">
+                    <h3 class="session__title">درباره رویداد</h3>
+                    <p class="session__text" style="text-align:justify">
+                        @Html.Raw(Model.Description)
+                    </p>
+                    @if (Model.EndDate > DateTime.Now && Model.StartDate < DateTime.Now)
+                    {
+                        <div class="col-lg-12">
+                            <h3 class="session__title session__title2">نحوه ثبت نام در رویداد</h3>
+                        </div>
+                        <div class="col-lg-12">
+                            <div class="session-content" style="text-align:justify; padding-top:0px;">
+                                <p class="session__text" style="text-align:justify">
+                                    پس از کلیک بر روی گزینه ثبت نام، اطلاعات مربوط به شرکت خود که شامل نام كامل شركت، شماره ثبت و بهره برداری شركت، كد ملي مدیرعامل شرکت و ایمیل خود را وارد میکنید.
+                                    سپس درخوست شما بررسی و پس از تایید درخواست شما، یک ایمیل حاوی لینک تایید و تکمیل اطلاعات برای شما ارسال خواهد شد.
+                                    در صورتی که نمایشگاه دارای پرداخت آنلاین باشد شما ابتدا هزینه نمایشگاه را به صورت آنلاین پرداخت خواهید کرد و پس از تکمیل اطلاعات شرکت و محصولات خود نمایشگاه مجازی برای شما ساخته خواهد شد.
+                                </p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="schedule-area section--padding">
+    @if (Model.EndDate > DateTime.Now && Model.StartDate < DateTime.Now)
+    {
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="section-heading">
+                        <h5 class="section__meta rounded-radius"> شرکت ها </h5>
+                        <h2 class="section__title">شرکت های موجود در این رویداد</h2>
+                    </div>
+                    <div class="section-divider"></div>
+                </div>
+            </div>
+            <div class="row schedule-tab-wrap padding-top-35px">
+                <div class="col-lg-11 mx-auto">
+                    <div id="exhibitionCompanyListSection"></div>
+                </div>
+            </div>
+        </div>
+    }
+</section>
+
+<section>
+    <div id="relatedExhibitionSection"></div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        loadRelatedExhibitionList();
+        @if (Model.EndDate > DateTime.Now && Model.StartDate < DateTime.Now)
+        {
+            <Text>
+                loadExhibitionCompanyList();
+            </Text>
+        }
+    });
+
+    function loadRelatedExhibitionList() {
+        var code = '@(Model.Code)'
+        var url = `/Exhibition/RelatedExhibition?exhibitionCode=${code}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#relatedExhibitionSection").html(data);
+        }, "#relatedExhibitionSection");
+    }
+
+    function loadExhibitionCompanyList() {
+        var code = '@(Model.Code)'
+        var url = `/Exhibition/ExhibitionCompanyList?exhibitionCode=${code}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#exhibitionCompanyListSection").html(data);
+        }, "#exhibitionCompanyListSection");
+    }
+</script>

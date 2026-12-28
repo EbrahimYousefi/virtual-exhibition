@@ -1,0 +1,476 @@
+﻿@model CompanyPlanViewModel
+
+@{
+    ViewData["Title"] = Model.CompanyName;
+    Layout = "~/Views/Shared/_PlanLayout.cshtml";
+}
+
+<link href="~/css/custom-plan.css" rel="stylesheet" />
+
+<style>
+    a:not([href]):hover {
+        color: white !important;
+        text-decoration: none;
+    }
+
+    .action-bar a:hover .tooltip {
+        opacity: 1;
+        color: white !important;
+    }
+
+    .double-bounce1, .double-bounce2 {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+
+    .imagejobopportunity {
+        position: absolute;
+        margin: 10px;
+        border-radius: 14%;
+        background: transparent;
+        height: 96px;
+        width: 96px;
+        display: block;
+        right: 10px;
+    }
+</style>
+
+@if (Model.AudioFile != null && Model.AudioFile.FileName != null)
+{
+    <audio autoplay="autoplay" muted style="display:none" id="companyAdsSound">
+        <source src="@Context.Request.PathBase/File/Images/Company/@Model.CompanyCode/Audio/@Model.AudioFile.FileName" type="audio/mpeg" />
+    </audio>
+}
+
+<div id="showExhibitionCompanyList" style="display: none;">
+    <ul class="company-box">
+        <li>
+            <input type="text" id="company-search-input" class="form-control search-input-com" placeholder="نام شرکت مورد نظر را وارد کنید" />
+        </li>
+    </ul>
+
+    <ul class="company-box" id="company_list_ul"></ul>
+</div>
+
+<div>
+    <img id="img-logo-company" class="imageLogo" src="@Url.Action("ShowImage","Documents",new {fileName = Model.CoverImage.FileName, entityName = "Company", folderCode = Model.CompanyCode, typeFolder = "Orginal" })" />
+    <img onclick="showCompanyJobOpportunityList()" id="showCompanyJobOpportunityListImage" class="imagejobopportunity blink" src="~/image/job_opportunity.png" style="top: 100px" />
+    <span style="left:10px;" class="screenshot">شرکت @Model.CompanyName</span>
+    <button onclick="showExhibitionDetails()" style="top:50px; left:10px;" class="screenshot blink">درباره @Model.ExhibitionTitle</button>
+</div>
+
+<a onclick="showCompanyDetails()" style="display:none;" id="companyDetailBtn" class="flasher-btn plan-company-detail-btn">
+    <div class="double-bounce1 "></div>
+    <div class="double-bounce2 "></div>
+    <div class="poi-tooltip"><p class="tooltip_text middle">درباره شرکت</p></div>
+</a>
+
+<a onclick="showCompanyGallery()" style="display:none;" id="companyGalleryBtn" class="flasher-btn plan-company-gallery-btn">
+    <div class="double-bounce1 "></div>
+    <div class="double-bounce2 "></div>
+    <div class="poi-tooltip"><p class="tooltip_text middle">گالری محصولات شرکت</p></div>
+</a>
+
+<a onclick="showCompanyFile()" style="display:none;" id="companyFileBtn" class="flasher-btn plan-company-file-btn">
+    <div class="double-bounce1 "></div>
+    <div class="double-bounce2 "></div>
+    <div class="poi-tooltip"><p class="tooltip_text middle">فایل های شرکت</p></div>
+</a>
+
+<a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.HallCode})' style="display:none;" id="exitPlanBtn" class="flasher-btn plan-company-file-btn">
+    <div class="double-bounce1 "></div>
+    <div class="double-bounce2 "></div>
+    <div class="poi-tooltip"><p class="tooltip_text middle">ورود به سالن</p></div>
+</a>
+
+<ul class="action-bar clearfix">
+
+    @if (Model.AudioFile != null && Model.AudioFile.FileName != null)
+    {
+        <li>
+            <a id="companyAdsPlayAudio" class="favourite">
+                <span id="companyAdsAudioIcon" class="fa fa-music"></span>
+                <span id="companyAdsAudioTitle" class="tooltip">توقف پخش</span>
+            </a>
+        </li>
+    }
+
+    @if (Model.HasNextCompany)
+    {
+        string title = Regex.Replace(Model.NextCompanyTitle, @"[^\w\d]", "-");
+        title = Regex.Replace(title, @"\-+", "-");
+        <li>
+            <a href='@Url.Action("ShowPlan", "Exhibition",new {code = Model.NextCompanyCode, title = title})' class="like">
+                <span class="fa fa-forward"></span>
+                <span class="tooltip">شرکت بعدی</span>
+            </a>
+        </li>
+    }
+
+    <li>
+        <a onclick="showExhibitionCompanyList()" class="comment">
+            <span id="search-icon" class="fa fa-search"></span>
+            <span id="search-tooltip" class="tooltip">لیست شرکت ها</span>
+        </a>
+    </li>
+
+    <li>
+        <a href='@Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = Model.HallCode})' class="favourite">
+            <span class="fa fa-home"></span>
+            <span class="tooltip">ورود به سالن</span>
+        </a>
+    </li>
+
+    <li>
+        <a id="automaticRender" class="comment">
+            <span id="eyeIcon" class="fa fa-eye-slash"></span>
+            <span id="eyeTitle" class="tooltip">چرخش اتوماتیک</span>
+        </a>
+    </li>
+
+</ul>
+
+<script type="module">
+    import * as THREE from 'https://threejsfundamentals.org/threejs/resources/threejs/r127/build/three.module.js';
+    import { OrbitControls } from 'https://threejsfundamentals.org/threejs/resources/threejs/r127/examples/jsm/controls/OrbitControls.js';
+
+    var camera, scene, renderer, controls, planName;
+
+    var isUserInteracting = false, onPointerDownPointerX, onPointerDownPointerY, onPointerDownLon, onPointerDownLat,
+        lon = 0,
+        lat = 0,
+        phi = 0, theta = 0, count = 0, isautomaticRender = false, isLoaded = false;
+
+    var xSpeed = 5;
+    var ySpeed = 5;
+
+    var companyDetailButton = document.getElementById("companyDetailBtn");
+    var companyGalleryButton = document.getElementById("companyGalleryBtn");
+    var companyFileButton = document.getElementById("companyFileBtn");
+    var exitPlanButton = document.getElementById("exitPlanBtn");
+
+    var automaticButton = document.getElementById("automaticRender");
+    if (automaticButton) {
+        automaticButton.addEventListener("click", function () {
+            automaticRender(this);
+        });
+    }
+
+    planName = "plan" + @(Model.Plan.Code);
+
+    var currentPlanCode = '@(Model.Plan.Code)';
+
+    init();
+    animate();
+
+    function init() {
+
+        var container, mesh;
+
+        container = document.getElementById('container');
+
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 1, 1000);
+        camera.target = new THREE.Vector3(0, 0, 0);
+
+        camera.position.x = '@(Model.Plan.StartX)';
+        camera.position.y = '@(Model.Plan.StartY)';
+        camera.position.z = '@(Model.Plan.StartZ)';
+
+        scene = new THREE.Scene();
+
+        //Loading...
+        var sound = document.getElementById("companyAdsSound");
+
+        const manager = new THREE.LoadingManager();
+        manager.onStart = function (url, itemsLoaded, itemsTotal) {
+
+            if (sound) {
+                sound.muted = true;
+                sound.pause();
+            }
+
+            $("body").preloader();
+            showPreLoaderText();
+        };
+
+        manager.onLoad = function () {
+            $("body").preloader('remove');
+            isLoaded = true;
+
+            if (sound) {
+                sound.muted = false;
+                sound.play();
+            }
+        };
+
+        manager.onProgress = function (url, itemsLoaded, itemsTotal) {
+            $("body").preloader();
+            showPreLoaderText();
+        };
+
+        manager.onError = function (url) {
+            $("body").preloader();
+            showPreLoaderText();
+        };
+
+        //Loading...
+
+        var geometry = new THREE.SphereGeometry(500, 60, 40);
+        geometry.scale(- 1, 1, 1);
+
+        var material = new THREE.MeshBasicMaterial({
+            map: new THREE.TextureLoader(manager).load(`../../models/Plan/${planName}.png`)
+        });
+
+        mesh = new THREE.Mesh(geometry, material);
+
+        scene.add(mesh);
+
+        renderer = new THREE.WebGLRenderer();
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        container.appendChild(renderer.domElement);
+
+        controls = new OrbitControls(camera, renderer.domElement);
+
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+
+        controls.screenSpacePanning = false
+
+        controls.enableKeys = true;
+
+        controls.listenToKeyEvents(window);
+
+        controls.enablePan = false;
+
+        controls.maxPolarAngle = Math.PI;
+        controls.enableZoom = true;
+        controls.minDistance = 0;
+        controls.maxDistance = 200;
+        controls.target.set(10, -3, 45);
+
+        controls.keys = {
+            LEFT: 'ArrowLeft',
+            UP: 'ArrowUp',
+            RIGHT: 'ArrowRight',
+            BOTTOM: 'ArrowDown'
+        }
+
+        controls.target0 = controls.target.clone();
+        controls.position0 = controls.object.position.clone();
+        controls.zoom0 = controls.object.zoom
+
+        document.addEventListener('mousedown', onDocumentMouseDown, false);
+        document.addEventListener('mousemove', onDocumentMouseMove, false);
+        document.addEventListener('mouseup', onDocumentMouseUp, false);
+        document.addEventListener('wheel', onDocumentMouseWheel, false);
+
+        document.addEventListener('dragover', function (event) {
+
+            //event.preventDefault();
+            event.dataTransfer.dropEffect = 'copy';
+
+        }, false);
+
+        document.addEventListener('dragenter', function (event) {
+
+            document.body.style.opacity = 0.5;
+
+        }, false);
+
+        document.addEventListener('dragleave', function (event) {
+
+            document.body.style.opacity = 1;
+
+        }, false);
+
+        document.addEventListener('drop', function (event) {
+
+            //event.preventDefault();
+
+            var reader = new FileReader();
+            reader.addEventListener('load', function (event) {
+
+                material.map.image.src = event.target.result;
+                material.map.needsUpdate = true;
+
+            }, false);
+            reader.readAsDataURL(event.dataTransfer.files[0]);
+
+            document.body.style.opacity = 1;
+
+        }, false);
+
+        window.addEventListener('resize', onWindowResize, false);
+    }
+
+    function onWindowResize() {
+
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+    }
+
+    function onDocumentMouseDown(event) {
+        //event.preventDefault();
+
+        isUserInteracting = true;
+
+        onPointerDownPointerX = event.clientX;
+        onPointerDownPointerY = event.clientY;
+
+        onPointerDownLon = lon;
+        onPointerDownLat = lat;
+    }
+
+    function onDocumentMouseMove(event) {
+        if (isUserInteracting === true) {
+            lon = (onPointerDownPointerX - event.clientX) * 0.1 + onPointerDownLon;
+            lat = (event.clientY - onPointerDownPointerY) * 0.1 + onPointerDownLat;
+        }
+    }
+
+    function onDocumentMouseUp(event) {
+        isUserInteracting = false;
+    }
+
+    function onDocumentMouseWheel(event) {
+
+        const fov = camera.fov + event.deltaY * 0.05;
+
+        camera.fov = THREE.MathUtils.clamp(fov, 10, 75);
+
+        camera.updateProjectionMatrix();
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        update();
+    }
+
+    function update() {
+
+        if (isUserInteracting === false) {
+            lon += .06;
+        }
+
+        if (isautomaticRender) {
+            lat = Math.max(-85, Math.min(85, lat));
+            phi = THREE.Math.degToRad(90 - lat);
+            theta = THREE.Math.degToRad(lon);
+            camera.position.x = 100 * Math.sin(phi) * Math.cos(theta);
+            camera.position.y = 100 * Math.cos(phi);
+            camera.position.z = 100 * Math.sin(phi) * Math.sin(theta);
+            camera.lookAt(scene.position);
+            renderer.render(scene, camera);
+        }
+        else {
+            lat = Math.max(- 85, Math.min(85, lat));
+            phi = THREE.Math.degToRad(90 - lat);
+            theta = THREE.Math.degToRad(lon);
+
+            renderer.render(scene, camera);
+        }
+
+        checkShowModalButton();
+    }
+
+    function checkShowModalButton() {
+
+        if (camera.position.x > '@(Model.Plan.MinX)' && camera.position.x <= '@(Model.Plan.MaxX)' && camera.position.y > '@(Model.Plan.MinY)' && camera.position.y <= '@(Model.Plan.MaxY)' && camera.position.z > '@(Model.Plan.MinZ)' && camera.position.z <= '@(Model.Plan.MaxZ)' && isLoaded == true) {
+            showModalButton();
+        }
+        else {
+            hiddenModalButton();
+        }
+
+        if (camera.position.x <= '@(-Model.Plan.MinX)' && camera.position.x > '@(-Model.Plan.MaxX)' && camera.position.y > '@(Model.Plan.MinY)' && camera.position.y <= '@(Model.Plan.MaxY)' && camera.position.z > '@(Model.Plan.MinZ)' && camera.position.z <= '@(Model.Plan.MaxZ)' && isLoaded == true && currentPlanCode != '1') {
+            hiddenModalButton();
+            console.log(exitPlanButton);
+            exitPlanButton.style.display = "block";
+        }
+        else {
+            exitPlanButton.style.display = "none";
+        }
+
+        if (camera.position.x > -20 && camera.position.x <= 6.5 && camera.position.y > -20 && camera.position.y <= 20 && camera.position.z > 80 && camera.position.z <= 91 && isLoaded == true && currentPlanCode == '1') {
+            hiddenModalButton();
+            exitPlanButton.style.display = "block";
+        }
+    }
+
+    function showModalButton() {
+        companyDetailButton.style.display = "block";
+        companyGalleryButton.style.display = "block";
+        companyFileButton.style.display = "block";
+        exitPlanButton.style.display = "none";
+    }
+
+    function hiddenModalButton(){
+        companyDetailButton.style.display = "none";
+        companyGalleryButton.style.display = "none";
+        companyFileButton.style.display = "none";
+    }
+
+    function automaticRender(e) {
+        count += 1;
+
+        var eyeIcon = document.getElementById("eyeIcon");
+        var eyeTitle = document.getElementById("eyeTitle");
+
+        if ((count % 2) == 0) {
+
+            eyeIcon.classList.replace("fa-eye-slash", "fa-eye");
+            eyeTitle.innerText = "توقف چرخش";
+            isautomaticRender = true;
+        }
+        else {
+            eyeIcon.classList.replace("fa-eye", "fa-eye-slash");
+            eyeTitle.innerText = "چرخش اتوماتیک";
+            isautomaticRender = false;
+        }
+    }
+
+    function showPreLoaderText() {
+        var spanLoaderText = document.createElement("span");
+        spanLoaderText.innerHTML = "در حال بارگزاری فایل لطفا منتظر بمانید...";
+        spanLoaderText.className += 'preloader-text';
+
+        var preloaderContainer = document.getElementsByClassName("preloader-container")[0];
+        if (preloaderContainer && preloaderContainer != null) {
+            preloaderContainer.appendChild(spanLoaderText);
+        }
+    }
+</script>
+
+<script>
+    function showExhibitionDetails() {
+        var id = '@(Model.ExhibitionId)';
+        Agrin2.View.LoadModal("/Exhibition/ShowExhibitionDetail/" + id, 'درباره رویداد', "showExhibitionDetailModal");
+    }
+
+    function showCompanyDetails() {
+        var id = '@(Model.Id)';
+        Agrin2.View.LoadModal("/Exhibition/ShowCompanyDetail/" + id, 'درباره شرکت', "showCompanyDetailModal", "xl");
+    }
+
+    function showCompanyGallery() {
+        var id = '@(Model.Id)';
+        Agrin2.View.LoadModal("/Exhibition/ShowCompanyGallery/" + id, 'گالری محصولات شرکت', "showCompanyGalleryModal", "xl");
+    }
+
+    function showCompanyFile() {
+        var id = '@(Model.Id)';
+        Agrin2.View.LoadModal("/Exhibition/ShowCompanyFile/" + id, 'فایل های شرکت', "showCompanyFileModal");
+    }
+
+    function showCompanyJobOpportunityList() {
+        var id = '@(Model.Id)';
+        Agrin2.View.LoadModal("/JobOpportunity/CompanyJobOpportunityList/" + id, 'لیست فرصت های شغلی شرکت @Html.Raw(Model.CompanyName)', "showCompanyJobOpportunityListModal", "xl");
+    }
+</script>

@@ -1,0 +1,49 @@
+﻿@model UserCompanyViewModel
+
+@{
+    Layout = null;
+}
+
+@if (Model.HasCompany)
+{
+    <a onclick="editCompany('@(Model.CompanyId)')" class="menu-link">
+        <i class="menu-bullet menu-bullet-dot">
+            <span></span>
+        </i>
+        <span class="menu-text">ویرایش مشخصات شرکت</span>
+    </a>
+}
+
+else
+{
+    <a onclick="createCompany('@Model.ExhibitionId')" class="menu-link">
+        <i class="menu-bullet menu-bullet-dot">
+            <span></span>
+        </i>
+        <span class="menu-text">تکمیل اطلاعات شرکت</span>
+    </a>
+}
+
+<script>
+    function createCompany(exhibitionId) {
+        var postUrl = `/Users/Management/CheckExhibitionPayment`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    var url = `/Users/Company/Create?exhibitionId=${exhibitionId}`;
+                    location.href = url;
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'exhibitionId': exhibitionId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function editCompany(id) {
+        var url = `/Users/Company/Edit?id=${id}`;
+        location.href = url;
+    }
+</script>

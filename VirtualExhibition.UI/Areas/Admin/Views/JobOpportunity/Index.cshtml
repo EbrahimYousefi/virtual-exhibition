@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<AdminJobOpportunityViewModelList>("jobOpportunityGrid", gridTitle:"لیست فرصت های شغلی", initiateGrid: false,showAddButton: false, showDelete: false, showEdit: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        initiateJobOpportunityGrid();
+        Agrin2.View.Search("#jobOpportunityGrid", "initiateJobOpportunityGrid");
+    })
+
+    function showJobOpportunityRequestsList(id) {
+        Agrin2.View.LoadModal("/Admin/JobOpportunity/ShowJobOpportunityRequestsList/" + id, 'لیست درخواست ها برای فرصت شغلی', "showJobOpportunityUserListModal", "xl");
+    }
+
+    function initiateJobOpportunityGrid(data) {
+        if (data) {
+            jobOpportunityGrid.filterParameters = data;
+        }
+        else {
+            jobOpportunityGrid.filterParameters = "";
+        }
+
+        jobOpportunityGrid.isGetAndInitiateTogether = true;
+        jobOpportunityGrid.PageNumber = 1;
+        jobOpportunityGrid.InitialAndGetCountTogether();
+    }
+</script>

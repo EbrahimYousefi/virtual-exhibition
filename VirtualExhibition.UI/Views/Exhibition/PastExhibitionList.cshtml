@@ -1,0 +1,50 @@
+﻿@model IEnumerable<ExhibitionListViewModel>
+@inject VirtualExhibition.UI.Helper.DateTimes.ConvertDate convertDate
+
+@{
+    Layout = null;
+}
+
+@if (Model.Any())
+{
+    <section class="team-area section--padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="section-heading">
+                        <h5 class="section__meta rounded-radius"> رویدادها </h5>
+                        <h2 class="section__title">رویدادهای برگزار شده</h2>
+                    </div>
+                    <div class="section-divider"></div>
+                </div>
+            </div>
+            <div class="row team-member-wrap text-center">
+                @foreach (var item in Model)
+                {
+                    string title = Regex.Replace(item.Title, @"[^\w\d]", "-");
+                    title = Regex.Replace(title, @"\-+", "-");
+
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="team-item">
+                            <div class="team-avatar">
+                                <img alt="@item.Title" src="@Context.Request.PathBase/File/Images/Exhibition/@item.Code/Cover/@item.CoverImage.FileName" />
+
+                                <ul class="team__profile">
+                                    <li><a href='@Url.Action("Details", "Exhibition",new {exhibitionCode = item.Code, title = title})'><i class="fa fa-eye"></i></a></li>
+                                </ul>
+                            </div>
+                            <div class="team-detail">
+                                <h3 class="team__title"><a href='@Url.Action("Details", "Exhibition",new {exhibitionCode = item.Code, title = title})'>@item.Title</a></h3>
+                                <p class="team__meta">@item.Subject</p>
+                                <h5 class="team__meta text-white font-weight-bolder badge badge-danger">رویداد در تاریخ  @(convertDate.ConvertMiladiToShamsi(item.EndDate, "dd MMMM yyyy")) به پایان رسید</h5>
+                                <br />
+                                <a href='@Url.Action("Details", "Exhibition",new {exhibitionCode = item.Code, title = title})' class="theme-btn"> مشاهده جزییات رویداد</a>
+                                <br />
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

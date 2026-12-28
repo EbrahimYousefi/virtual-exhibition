@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content="نمایشگاه مجازی شرکت شهرکهای صنعتی کردستان">
+    <meta name="keywords" content="ایران|کردستان|سنندج|سقز|بانه|مریوان|قروه|بیجار|کامیاران|بازرگانی|مدیریت|بازار|محصول|محصولات|کالا|فناوری|نمایشگاه|مجازی|نمایشگاه مجازی|شهرک|صنعتی|شهرک صنعتی|شرکت|شرکت شهرک|شرکت شهرکها|شرکت شهرکهای صنعتی|شرکت شهرکهای صنعتی کردستان|هدف|بازار هدف|خرید|فروش|مواد|مواد اولیه|تامین مواد|سرمایه گذاری|تسهیلات|ماشین|ماشین آلات|بازاریابی|مالی|حسابداری|صورت مالی|نیازمندی|بیمه|حمل و نقل|غرفه|سالن|بازدید|سالن بازدید|آنلاین|فروش آنلاین">
+    <meta name="author" content="شرکت شهرکهای استان کردستان">
+    <title>نمایشگاه مجازی شرکت شهرکهای صنعتی کردستان - @ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:100,200,300,400,500,600,700,800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700&amp;display=swap" rel="stylesheet">
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/contentLayout.js"></script>
+
+    <link rel="stylesheet" href="~/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/css/line-awesome.css">
+    <link rel="stylesheet" href="~/css/animate.min.css">
+    <link rel="stylesheet" href="~/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="~/css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="~/css/magnific-popup.css">
+    <link rel="stylesheet" href="~/css/style.css">
+
+    <link href="~/css/sweetalert/sweetalert.css" rel="stylesheet" />
+    <link href="~/css/loading/preloader.css" rel="stylesheet" type="text/css" />
+
+    <link rel="icon" sizes="16x16" href="~/image/favicon.png">
+
+</head>
+
+<body dir="rtl" style="direction:rtl">
+    <section class="header-menu-area header-menu-area2">
+        <div class="header-menu-fluid">
+            <div class="container ">
+                <div class="row align-items-center main-menu-content">
+                    <div class="col-lg-3">
+                        <div class="logo-box">
+                            <a href="/" class="logo" title="Elaze"><img src="~/image/logo2.png" alt="logo"></a>
+                            <div class="side-menu-open">
+                                <span class="open__only"></span>
+                                <span class="open__only"></span>
+                                <span class="open__only"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-9">
+                        <div class="menu-wrapper">
+                            <nav class="main-menu">
+                                <ul>
+                                    <li>
+                                        <a href="/">صفحه اصلی</a>
+                                    </li>
+                                    <li>
+                                        <a href='@Url.Action("List", "Exhibition")'>رویدادها</a>
+                                    </li>
+                                    <li>
+                                        <a href='@Url.Action("List", "News", new { page = 1})'> اخبار</a>
+                                    </li>
+                                    <li>
+                                        <a href="/">درباره ما</a>
+                                    </li>
+                                    <li>
+                                        <a href="/">تماس با ما</a>
+                                    </li>
+                                    <li id="userIsLoginedSection">
+
+                                    </li>
+                                </ul>
+                            </nav>
+                            <div class="logo-right-button">
+                                <div class="side-menu-open">
+                                    <span class="menu__bar"></span>
+                                    <span class="menu__bar"></span>
+                                    <span class="menu__bar"></span>
+                                </div>
+                            </div>
+                            <div class="side-nav-container">
+                                <div class="humburger-menu">
+                                    <div class="humburger-menu-lines side-menu-close"></div>
+                                </div>
+                                <div class="side-menu-wrap">
+                                    <ul class="side-menu-ul">
+                                        <li class="sidenav__item">
+                                            <a href="/">صفحه اصلی</a>
+                                        </li>
+                                        <li class="sidenav__item">
+                                            <a href='@Url.Action("List", "Exhibition")'>رویدادها</a>
+                                        </li>
+                                        <li class="sidenav__item">
+                                            <a href='@Url.Action("List", "News")'> اخبار</a>
+                                        </li>
+                                        <li class="sidenav__item">
+                                            <a href="#">درباره ما</a>
+                                        </li>
+                                        <li class="sidenav__item">
+                                            <a href="#">تماس با ما</a>
+                                        </li>
+                                        <li class="sidenav__item" id="userIsLoginedMobileSection">
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="menuContent">
+        @RenderBody()
+    </div>
+
+    <section class="footer-area">
+        <svg class="footer-svg" viewBox="0 0 500 150" preserveAspectRatio="none">
+            <path d="M0,80 C150,200 250,00 500,60 L500,00 L00,00 Z"></path>
+        </svg>
+        <div class="box-icons">
+            <div class="box-one"></div>
+            <div class="box-two"></div>
+            <div class="box-three"></div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-sm-6">
+                    <div class="footer-widget">
+                        <a href="/">
+                            <img src="~/image/logo2.png" alt="footer logo" class="footer__logo">
+                        </a>
+                        <p class="footer-address-links">
+                            <a href="tel:+1631237884">09104613711</a>
+                            <a href="agrindevelopmentteam@gmail.com" class="mail">agrindevelopmentteam@gmail.com</a>
+                            <br>
+                            <span class="address"> ایران ،کردستان</span>
+                        </p>
+                        <p class="view-map-loc">
+                            <a href="#"><span class="la la-map-marker"></span> مشاهده نقشه محل </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="footer-widget">
+                        <h3 class="footer-title"> رویداد </h3>
+                        <div class="section-divider"></div>
+                        <ul class="footer-link">
+                            <li><a href='@Url.Action("List", "Exhibition")'>رویدادها</a></li>
+                            <li><a href='@Url.Action("List", "News", new { page = 1})'>اخبار</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="footer-widget">
+                        <h3 class="footer-title">دسترسی سریع</h3>
+                        <div class="section-divider"></div>
+                        <ul class="footer-link">
+                            <li><a href="#">درباره ما</a></li>
+                            <li><a href="#"> تماس با ما</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="footer-widget">
+                        <h3 class="footer-title"> پروفایل های اجتماعی </h3>
+                        <div class="section-divider"></div>
+                        <ul class="footer-link social-link">
+                            <li><a href="/"><i class="fa fa-twitter"></i> توییتر </a></li>
+                            <li><a href="/"><i class="fa fa-facebook"></i> فیسبوک</a></li>
+                            <li><a href="/"><i class="fa fa-linkedin"></i> لینکدین</a></li>
+                            <li><a href="/"><i class="fa fa-instagram"></i> اینستاگرام</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="copyright-content text-center">
+                        <p class="copy__desc">&copy;  تمامی حق کپی رایت برای شرکت <a href="#"> فن افزار رایمون </a>محفوظ می باشد.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="box-icons2">
+            <div class="box-one"></div>
+            <div class="box-two"></div>
+            <div class="box-three"></div>
+        </div>
+    </section>
+
+    <div id="scroll-top">
+        <i class="fa fa-angle-up" title="Go top"></i>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/app.js"></script>
+    <script src="~/js/AjaxManager.js"></script>
+    <script src="~/js/agrin2Grid.js"></script>
+    <script src="~/js/sweetalert/sweetalert.min.js"></script>
+    <script src="~/js/loading/jquery.preloader.min.js"></script>
+    <script src="~/js/pre-load.js"></script>
+
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/owl.carousel.min.js"></script>
+    <script src="~/js/magnific-popup.min.js"></script>
+    <script src="~/js/waypoint.min.js"></script>
+    <script src="~/js/jquery.counterup.min.js"></script>
+    <script src="~/js/wow.js"></script>
+    <script src="~/js/jquery.fancybox.min.js"></script>
+    <script src="~/js/countdown.jquery.js"></script>
+    <script src="~/js/smooth-scrolling.js"></script>
+    <script src="~/js/main.js"></script>
+    <script src="~/js/singleFileUploader.js"></script>
+</body>
+
+</html>
+
+<script>
+    window.onload = function (e) {
+        $("body").preloader();
+        showLayoutPreLoaderText();
+
+        setTimeout(function () {
+            $("body").preloader('remove');;
+        }, 1000);
+
+        checkUserLogined();
+    };
+
+    function checkUserLogined() {
+        Agrin2.AjaxManager.GetRequestAsync("/Account/CheckUserLogined", function (data) {
+            $("#userIsLoginedSection").html(data);
+            $("#userIsLoginedMobileSection").html(data);
+        }, "#userIsLoginedSection");
+    }
+
+    function showLayoutPreLoaderText() {
+        var spanLoaderText = document.createElement("span");
+        spanLoaderText.innerHTML = "در حال بارگزاری فایل لطفا منتظر بمانید...";
+        spanLoaderText.className += 'preloader-text';
+
+        var preloaderContainer = document.getElementsByClassName("preloader-container")[0];
+        if (preloaderContainer && preloaderContainer != null) {
+            preloaderContainer.appendChild(spanLoaderText);
+        }
+    }
+
+    $(document).on("click", ".logo-right-button .side-menu-open", function () { $(".side-nav-container").addClass("active") })
+    $(document).on("click", ".humburger-menu .side-menu-close", function () { $(".side-nav-container").removeClass("active") })
+</script>

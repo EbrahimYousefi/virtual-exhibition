@@ -1,0 +1,67 @@
+﻿@model UserRequestViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="form-group row my-2">
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserName)</label>
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@Model.UserName</span>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CompanyName)</label>
+            <div class="col-md-12">
+                <span class="form-control-plaintext font-weight-bolder">@Model.CompanyName</span>
+            </div>
+        </div>
+    </div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CEONationalCode)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Model.CEONationalCode</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RegistrationNumber)</label>
+        <div class="col-md-12">
+            <b style="font-size:13px;" class="badge badge-light">@Model.RegistrationNumber</b>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.OperationNumber)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.OperationNumber)</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ExhibitionTitle)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.ExhibitionTitle)</span>
+        </div>
+    </div>
+</div>
+<div class="form-group row my-2">
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Mobile)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.Mobile)</span>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Email)</label>
+        <div class="col-md-12">
+            <span class="form-control-plaintext font-weight-bolder">@Html.Raw(Model.Email)</span>
+        </div>
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">انصراف</button>
+    <button onclick="acceptUserRequest('@(Model.Id)')" style="color:white" type="button" class="btn btn-success font-weight-bold">تایید کردن درخواست</button>
+    <button onclick="rejectUserRequest('@(Model.Id)')" style="color:white" type="button" class="btn btn-danger font-weight-bold">رد کردن درخواست</button>
+</div>

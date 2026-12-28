@@ -1,0 +1,45 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<ExhibitionViewModelList>("exhibitionGrid", gridTitle:"لیست رویداد ها", initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddExhibitionDialog();
+        initiateExhibitionGrid();
+        Agrin2.View.Search("#exhibitionGrid", "initiateExhibitionGrid");
+    })
+
+    function bindAddExhibitionDialog() {
+        $("#exhibitionGrid").find("[name='btnNewRecord']").click(function () {
+            var url = `/Admin/Exhibition/Create`;
+            window.location.href = url;
+        });
+    }
+
+    function loadEditExhibitionDialog(id) {
+        var url = `/Admin/Exhibition/Edit?id=${id}`;
+        window.location.href = url;
+    }
+
+    function showExhibitionUserList(id) {
+        Agrin2.View.LoadModal("/Admin/User/ShowUserList/" + id, 'لیست شرکت های موجود در رویداد', "showExhibitionUserListModal", "xl");
+    }
+
+    function initiateExhibitionGrid(data) {
+        if (data) {
+            exhibitionGrid.filterParameters = data;
+        }
+        else {
+            exhibitionGrid.filterParameters = "";
+        }
+        exhibitionGrid.isGetAndInitiateTogether = true;
+        exhibitionGrid.PageNumber = 1;
+        exhibitionGrid.InitialAndGetCountTogether();
+    }
+</script>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="DomainConfigurations\**" />
+    <EmbeddedResource Remove="DomainConfigurations\**" />
+    <None Remove="DomainConfigurations\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Agrin2">
+      <HintPath>..\..\..\..\1 - Files\6- Virtual Exhibition File\DLL File\New folder\Agrin2.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

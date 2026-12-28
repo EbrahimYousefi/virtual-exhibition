@@ -1,0 +1,20 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+<div id="showUserListSection"></div>
+
+<script>
+    $(document).ready(function () {
+        loadUserList();
+    });
+
+    function loadUserList() {
+        var url = `/Admin/User/Index?exhibitionId=@(Model)`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#showUserListSection").html(data);
+        }, "#showUserListSection");
+    }
+</script>

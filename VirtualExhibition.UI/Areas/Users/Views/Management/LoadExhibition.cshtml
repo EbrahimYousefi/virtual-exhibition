@@ -1,0 +1,206 @@
+﻿@model CompanyExhibitionDetailsViewModel
+@inject VirtualExhibition.UI.Helper.DateTimes.ConvertDate convertDate
+@using VirtualExhibition.Core.DomainModels.Commudity
+
+@{
+    Layout = null;
+}
+
+<style>
+    .exhibition-cover-image {
+        height: 200px;
+        width: 220px;
+        border: 3px solid #3699FF;
+        border-radius: 10%;
+        display: inline-block;
+    }
+
+    .example .example-preview {
+        font-size: 15px;
+    }
+
+    @@media screen and (max-width: 766px) {
+        .exhibition-cover-image {
+            height: 204px;
+            border: 3px solid #3699FF;
+            border-radius: 10%;
+            display: inline-block;
+        }
+    }
+
+    .example-preview {
+        height: 320px !important;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-3 mt-5">
+        <div class="example">
+            <div class="example-preview" style="border:none!important">
+                @{
+                    string title = Regex.Replace(Model.Title, @"[^\w\d]", "-");
+                    title = Regex.Replace(title, @"\-+", "-");
+                }
+                <a href='@Url.Action("Details", "Exhibition",new {Area = "", exhibitionCode = Model.Code, title = title})'>
+                    <img class="exhibition-cover-image" alt="@Model.Title" src="@Context.Request.PathBase/File/Images/Exhibition/@Model.Code/Cover/@Model.CoverImage.FileName" />
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-5">
+        <div class="example">
+            <div class="example-preview" style="border:none!important">
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    نام شرکت: <span class="badge badge-light">@Model.CompanyName</span>
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    عنوان رویداد: <span class="badge badge-light">@Model.Title</span>
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    موضوع رویداد: <span class="badge badge-light">@Model.Subject</span>
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    تاریخ شروع رویداد: <span style="color:white" class="badge badge-info">@(convertDate.ConvertMiladiToShamsi(Model.StartDate, "dd MMMM yyyy"))</span>
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    تاریخ پایان رویداد: <span style="color:white" class="badge badge-info">@(convertDate.ConvertMiladiToShamsi(Model.EndDate, "dd MMMM yyyy"))</span>
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    وضعیت رویداد:
+                    @if (Model.EndDate < DateTime.Now)
+                    {
+                        <span style="color:white" class="badge badge-danger">پایان یافته</span>
+                    }
+                    else if (Model.EndDate > DateTime.Now && Model.StartDate < DateTime.Now)
+                    {
+                        <span style="color:white" class="badge badge-success">در حال برگزاری</span>
+                    }
+                    else if (Model.StartDate > DateTime.Now)
+                    {
+                        <span style="color:white" class="badge badge-info">شروع نشده</span>
+                    }
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    هزینه رویداد:
+                    @if (Model.ExhibitionType == ExhibitionType.OnlinePayment)
+                    {
+                        <span style="color:white" class="badge badge-warning">پرداخت آنلاین</span>
+                    }
+                    @if (Model.ExhibitionType == ExhibitionType.Free)
+                    {
+                        <span style="color:white" class="badge badge-success">رایگان</span>
+                    }
+                </p>
+                @if (Model.ExhibitionType == ExhibitionType.OnlinePayment && Model.HasPayment == false)
+                {
+                    <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                        مبلغ قابل پرداخت: <span style="color:white" class="badge badge-info">@Model.Price تومان</span>
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-5 mt-5">
+        <div class="example">
+            <div class="example-preview" style="border:none!important">
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    وضعیت رویداد برای شما:
+                    @if (Model.HasCompany)
+                    {
+                        <span class="badge badge-success"> فعال شده است</span>
+                    }
+                    else
+                    {
+                        <span style="color:white" class="badge badge-danger">غیر فعال</span>
+                    }
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    وضعیت شرکت:
+                    @if (Model.HasCompany)
+                    {
+                        <span class="badge badge-success">فعال</span>
+                    }
+                    else
+                    {
+                        <span style="color:white" class="badge badge-danger">اطلاعات شرکت ثبت نشده است</span>
+                    }
+                </p>
+                <p class="card-label font-weight-bolder text-dark" style="text-align:right">
+                    وضعیت پرداخت هزینه:
+                    @if (Model.ExhibitionType == ExhibitionType.Free)
+                    {
+                        <span class="badge badge-info">رایگان (بدون نیاز به پرداخت)</span>
+                    }
+                    else if (Model.ExhibitionType == ExhibitionType.OnlinePayment && Model.HasPayment == false)
+                    {
+                        <span style="color:white" class="badge badge-danger">پرداخت نشده (منتظر پرداخت)</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-success">پرداخت شده است</span>
+                    }
+                </p>
+                @if (Model.HasCompany)
+                {
+                    <p class="card-label font-weight-bolder text-dark" style="text-align:center">
+                        <button class="btn btn-primary" style="margin-top:80px;" onclick="editCompany('@(Model.CompanyId)')" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="3em" height="3em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M880 836H144c-17.7 0-32 14.3-32 32v36c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-36c0-17.7-14.3-32-32-32zm-622.3-84c2 0 4-.2 6-.5L431.9 722c2-.4 3.9-1.3 5.3-2.8l423.9-423.9a9.96 9.96 0 0 0 0-14.1L694.9 114.9c-1.9-1.9-4.4-2.9-7.1-2.9s-5.2 1-7.1 2.9L256.8 538.8c-1.5 1.5-2.4 3.3-2.8 5.3l-29.5 168.2a33.5 33.5 0 0 0 9.4 29.8c6.6 6.4 14.9 9.9 23.8 9.9z" fill="#FFFFFF" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                            ویرایش اطلاعات شرکت
+                        </button>
+                    </p>
+                }
+                else if (Model.HasPayment && !(Model.HasCompany))
+                {
+                    <p class="card-label font-weight-bolder text-dark" style="text-align:center">
+                        <button class="btn btn-primary" style="margin-top:80px;" onclick="createCompany('@Model.Id')" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="3em" height="3em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M880 836H144c-17.7 0-32 14.3-32 32v36c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-36c0-17.7-14.3-32-32-32zm-622.3-84c2 0 4-.2 6-.5L431.9 722c2-.4 3.9-1.3 5.3-2.8l423.9-423.9a9.96 9.96 0 0 0 0-14.1L694.9 114.9c-1.9-1.9-4.4-2.9-7.1-2.9s-5.2 1-7.1 2.9L256.8 538.8c-1.5 1.5-2.4 3.3-2.8 5.3l-29.5 168.2a33.5 33.5 0 0 0 9.4 29.8c6.6 6.4 14.9 9.9 23.8 9.9z" fill="#FFFFFF" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                            تکمیل اطلاعات شرکت
+                        </button>
+                    </p>
+                }
+                else if (!(Model.HasPayment) && Model.ExhibitionType == ExhibitionType.OnlinePayment)
+                {
+                    <p class="card-label font-weight-bolder text-dark mt-10" style="text-align:center">
+                        <button class="btn btn-primary" style="margin-top:80px;" onclick="payment('@Model.Id')" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="3em" height="3em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M880 836H144c-17.7 0-32 14.3-32 32v36c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-36c0-17.7-14.3-32-32-32zm-622.3-84c2 0 4-.2 6-.5L431.9 722c2-.4 3.9-1.3 5.3-2.8l423.9-423.9a9.96 9.96 0 0 0 0-14.1L694.9 114.9c-1.9-1.9-4.4-2.9-7.1-2.9s-5.2 1-7.1 2.9L256.8 538.8c-1.5 1.5-2.4 3.3-2.8 5.3l-29.5 168.2a33.5 33.5 0 0 0 9.4 29.8c6.6 6.4 14.9 9.9 23.8 9.9z" fill="#FFFFFF" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                            پرداخت هزینه رویداد
+                        </button>
+                    </p>
+                }
+                else if (Model.ExhibitionType == ExhibitionType.Free && !(Model.HasCompany))
+                {
+                    <p class="card-label font-weight-bolder text-dark" style="text-align:center">
+                        <button class="btn btn-primary" style="margin-top:80px;" onclick="createCompany('@Model.Id')" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="3em" height="3em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1024 1024"><path d="M880 836H144c-17.7 0-32 14.3-32 32v36c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-36c0-17.7-14.3-32-32-32zm-622.3-84c2 0 4-.2 6-.5L431.9 722c2-.4 3.9-1.3 5.3-2.8l423.9-423.9a9.96 9.96 0 0 0 0-14.1L694.9 114.9c-1.9-1.9-4.4-2.9-7.1-2.9s-5.2 1-7.1 2.9L256.8 538.8c-1.5 1.5-2.4 3.3-2.8 5.3l-29.5 168.2a33.5 33.5 0 0 0 9.4 29.8c6.6 6.4 14.9 9.9 23.8 9.9z" fill="#FFFFFF" /><rect x="0" y="0" width="1024" height="1024" fill="rgba(0, 0, 0, 0)" /></svg>
+                            تکمیل اطلاعات شرکت
+                        </button>
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function payment(exhibitionId) {
+        var postUrl = "/Users/Payment/Pay"
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    window.location.replace(data.url);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                    setTimeout(function () {
+                        if (!data.error) {
+                            location.reload();
+                        }
+                    }, 2000);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, { 'exhibitionId': exhibitionId }, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+</script>

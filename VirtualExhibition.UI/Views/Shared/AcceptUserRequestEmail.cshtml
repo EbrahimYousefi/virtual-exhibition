@@ -1,0 +1,122 @@
+﻿@model AcceptUserRequestEmailViewModel
+
+<!DOCTYPE html>
+
+<html lang="en" xmlns:o="urn:schemas-microsoft-com:office:office">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta content="telephone=no" name="format-detection" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700,700i" rel="stylesheet" />
+
+    <style>
+        * {
+            font-family: Helvetica, Arial, sans-serif !important;
+        }
+
+        .wrapper {
+            width: 600px;
+        }
+
+        .order-info-box {
+            padding: 0 10px;
+        }
+
+            .order-info-box p {
+                width: 50%;
+            }
+
+                .order-info-box p span {
+                    font-weight: normal;
+                }
+
+
+        @@media (max-width: 630px) {
+            .wrapper {
+                width: 100%;
+            }
+        }
+
+        @@media (max-width: 500px) {
+            .order-info-box p {
+                width: 100%
+            }
+        }
+
+        .table td:not(:first-child), .table th:not(:first-child) {
+            text-align: center;
+        }
+
+        th {
+            text-align: inherit;
+        }
+    </style>
+</head>
+
+<body dir="rtl" style="font-family: 'Helvetica', 'Arial', 'sans-serif'; margin: 0; color: #000">
+    <div class="wrapper" style="background-color: #141414; margin: auto;">
+        <header class="header">
+            <div class="header__wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="header__content">
+                                <a href="https://kurdistanex.com" class="header__logo" style="width: 100%; margin: auto; display: block; text-align: center;">
+                                    <img src="https://res.cloudinary.com/ebrahimyousefi/image/upload/v1650874684/kurdestan_ex_brigny.png" alt="تارنمای نمایشگاه های مجازی استان کردستان" style="width: 100%; margin: auto;">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="section" style="background-color: #fff; border-radius: 10px;border: 1px solid #D9D9D9; padding: 20px;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12" style="text-align: center;">
+                        <h2 style="color:#000000 !important;margin:0; font-size:20px; font-weight: normal;">سلام (<span class="user-name">@Model.CompanyName</span>)</h2>
+                    </div>
+                    <div class="col-12">
+                        <h5 style="color: #000000 !important; margin: 6px 6px;margin-top:30px;margin-bottom:20px; font-size: 16px;text-align: center"><strong>تایید درخواست ثبت شرکت در نمایشگاه مجازی استان کردستان</strong></h5>
+                    </div>
+                    <div class="col-12">
+                        <div class="col-12" style="border: 2px dashed #28a745 !important; border-radius: 5px; margin-top: 10px;">
+                            <p style="color: #000000 !important; margin: 13px 0px 10px; font-size: 13px;font-weight:bolder; padding: 10px; text-align: center">درخواست شما جهت شرکت در رویداد @Model.ExhibitionTitle تایید شد. لطفا جهت تکمیل اطلاعات شرکت و ساخت نمایشگاه خود بر روی دکمه زیر کلیک کنید</p>
+                            @*<p style="color: #000000 !important; margin: 13px 0px 10px; font-size: 13px;font-weight:normal; text-align: center">نام کاربری: &nbsp; <span style="font-weight: bold !important">@Model.UserName</span></p>
+                            <p style="color: #000000 !important; margin: 13px 0px 10px; font-size: 13px;font-weight:normal; text-align: center">رمز عبور: &nbsp;<span style="font-weight: bold !important">@Model.Password</span></p>*@
+                        </div>
+                        <div class="col-12" style="margin-top:35px;">
+                            <a href="@Model.PageLink" class="order-history" style="color: #000000; border:1px solid #D9D9D9;text-decoration: none; padding: 12px 20px; display: block; text-align: center;"><strong>مشاهده پنل شرکت</strong></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="need-contact" style="text-align: center; color: #fff; padding:12px 25px 20px;">
+                            <p style="color: #ffff00 !important; font-size: 14px; line-height: 18px; letter-spacing: 0.1px;">
+                                &#169;             تارنمای نمایشگاه های مجازی استان کردستان
+                            </p>
+                            <p style="margin-top:0px; margin-bottom: 10px;">
+                                <a href="https://kurdistanex.com" style="color:#ffff00 !important; font-size: 14px; text-decoration: none;">درباره ما </a> |
+                                <a href="https://kurdistanex.com/" style="color:#ffff00 !important;text-decoration: none; font-size: 14px;">ارتباط با ما</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

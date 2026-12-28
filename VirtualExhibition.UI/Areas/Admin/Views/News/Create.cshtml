@@ -1,0 +1,135 @@
+﻿@model NewsViewModel
+
+
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<script src="~/js/select2/select2.js"></script>
+
+<div class="content d-flex flex-column flex-column-fluid" id="kt_content">
+    <div class="d-flex flex-column-fluid">
+        <div class="container">
+            <div class="row">
+                <div class="col-xxl-8 order-2 order-xxl-1">
+                    <div class="card card-custom card-stretch gutter-b">
+                        <div class="card-header border-0 pt-5 bg-light">
+                            <h3 class="card-title align-items-start flex-column">
+                                @if (Model.IsEdit)
+                                {
+                                    <span class="card-label font-weight-bolder text-dark">
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><g fill="none"><path d="M16.474 5.408l2.118 2.117m-.756-3.982L12.109 9.27a2.118 2.118 0 0 0-.58 1.082L11 13l2.648-.53c.41-.082.786-.283 1.082-.579l5.727-5.727a1.853 1.853 0 1 0-2.621-2.621z" stroke="#3699FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3" stroke="#3699FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></g><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        ویرایش خبر @Model.Title
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="card-label font-weight-bolder text-dark">
+                                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="2.5em" height="2.5em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5v2H5v14h14v-5h2z" fill="#3699FF" /><path d="M21 7h-4V3h-2v4h-4v2h4v4h2V9h4" fill="#3699FF" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+                                        ایجاد خبر جدید
+                                    </span>
+                                }
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            @using (Html.BeginForm())
+                            {
+                                @Html.HiddenFor(model => model.Id)
+                                @Html.HiddenFor(model => model.Code)
+                                @Html.HiddenFor(model => model.CreatorId)
+
+                                <div class="form-group row">
+                                    <div class="col-md-6">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Title)</label>
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                @Html.TextBoxFor(model => model.Title, new { @class = "form-control", @dir = "ltr", @placeholder = "عنوان" })
+                                                <i class="icon-exclamation-circle"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ExhibitionId)</label>
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                @Html.DropDownListFor(model => model.ExhibitionId, Model.ExhibitionList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_1", @style = "width:100%;" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-12">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Description)</label>
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                @Html.TextAreaFor(model => model.Description, new { @class = "form-control summernote", @dir = "ltr" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group row">
+                                    <div class="col-md-5">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.DefaultImage)</label>
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                @Html.EditorFor(model => model.DefaultImage, new { @class = "form-control" })
+                                            </div>
+                                            <span class="text-danger font-weight-bolder" id="fileUploadResultSize"></span>
+                                            <span class="text-danger font-weight-bolder" id="fileUploadResultType"></span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7">
+                                        <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Attachments)</label>
+                                        <div class="col-md-12">
+                                            <div class="typeahead">
+                                                @Html.EditorFor(model => model.Attachments, new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light-primary font-weight-bold" onclick="backToIndex('/Admin/News/Index')">بازگشت</button>
+                                    <button type="submit" data-submit="ajax" data-callback="afterSaveNews" id="btnSubmit" class="btn btn-primary font-weight-bold">تایید</button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        setSummernoteAttributes()
+    });
+
+    function setSummernoteAttributes() {
+        $('.summernote').summernote({
+            toolbar: [
+                ['style', ['bold', 'italic', 'underline', 'clear', 'strikethrough', 'style']],
+                ['fontname', ['fontname']],
+                ['fontsize', ['fontsize']],
+                ['forecolor', ['forecolor']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['height', ['height']],
+                ['insert', ['link', 'picture', 'hr']],
+                ['view', ['fullscreen', 'codeview']]
+            ],
+
+            height: 200,
+            lang: 'fa-IR'
+        });
+    }
+
+    function afterSaveNews(data) {
+        if (data.success) {
+            Agrin2.Notification.Success(data.message);
+        }
+        else {
+            Agrin2.Notification.Error(data.message);
+        }
+    }
+</script>

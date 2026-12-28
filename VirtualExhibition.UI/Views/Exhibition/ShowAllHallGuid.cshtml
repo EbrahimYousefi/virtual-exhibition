@@ -1,0 +1,584 @@
+﻿@model AllHallGuidViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    .plan-div-border {
+        padding: 10px;
+        text-align: center;
+        background-color: teal;
+        font-weight: bold;
+        margin: 2px;
+        border-radius: 20px;
+    }
+
+    plan-div-border:hover, plan-div-border:active, plan-div-border:focus {
+        transform: scale(1.5);
+    }
+</style>
+
+<li class="li-fa-close-icon">
+    <a onclick="showAllHallGuidSection()" class="comment">
+        <span class="fa fa-times" style="margin-top: 10px; margin-left: 5px;"></span>
+        <span class="tooltip">بستن</span>
+    </a>
+</li>
+
+<li>
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-1 plan-div-border">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 50 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 50 ? "blink" : "")">
+                        غرفه 50
+                        @if (Model.CurrentHallCode == 50)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 43 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 43 ? "blink" : "")">
+                        غرفه 43
+                        @if (Model.CurrentHallCode == 43)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 42 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 42 ? "blink" : "")">
+                        غرفه 42
+                        @if (Model.CurrentHallCode == 42)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 30 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 30 ? "blink" : "")">
+                        غرفه 30
+                        @if (Model.CurrentHallCode == 30)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 29 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 29 ? "blink" : "")">
+                        غرفه 29
+                        @if (Model.CurrentHallCode == 29)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 18 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 18 ? "blink" : "")">
+                        غرفه 18
+                        @if (Model.CurrentHallCode == 18)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 17 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 17 ? "blink" : "")">
+                        غرفه 17
+                        @if (Model.CurrentHallCode == 17)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-1 plan-div-border" style="transform: rotate(-90deg); margin-right: 35px;">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 6 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 6 ? "blink" : "")">
+                        غرفه 6
+                        @if (Model.CurrentHallCode == 6)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</li>
+
+<li style="margin-top:60px">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-1 plan-div-border" style="transform: rotate(90deg); margin-right: -32px;">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 49 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 49 ? "blink" : "")">
+                        غرفه 49
+                        @if (Model.CurrentHallCode == 49)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 41 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 41 ? "blink" : "")">
+                        غرفه 41
+                        @if (Model.CurrentHallCode == 41)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 40 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 40 ? "blink" : "")">
+                        غرفه 40
+                        @if (Model.CurrentHallCode == 40)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 28 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 28 ? "blink" : "")">
+                        غرفه 28
+                        @if (Model.CurrentHallCode == 28)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 27 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 27 ? "blink" : "")">
+                        غرفه 27
+                        @if (Model.CurrentHallCode == 27)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 16 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 16 ? "blink" : "")">
+                        غرفه 16
+                        @if (Model.CurrentHallCode == 16)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 15 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 15 ? "blink" : "")">
+                        غرفه 15
+                        @if (Model.CurrentHallCode == 15)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-1 plan-div-border" style="transform: rotate(-90deg); margin-right: 69px;border-right: none">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 5 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 5 ? "blink" : "")">
+                        غرفه 5
+                        @if (Model.CurrentHallCode == 5)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</li>
+
+<li style="margin-top:60px">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-1 plan-div-border" style="transform: rotate(90deg); margin-right: -32px;margin-bottom: 60px; border-left:none">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 48 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 48 ? "blink" : "")">
+                        غرفه 48
+                        @if (Model.CurrentHallCode == 48)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</li>
+
+<li style="margin-top:-13px">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-1 plan-div-border">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 47 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 47 ? "blink" : "")">
+                        غرفه 47
+                        @if (Model.CurrentHallCode == 47)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 39 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 39 ? "blink" : "")">
+                        غرفه 39
+                        @if (Model.CurrentHallCode == 39)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 38 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 38 ? "blink" : "")">
+                        غرفه 38
+                        @if (Model.CurrentHallCode == 38)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 26 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 26 ? "blink" : "")">
+                        غرفه 26
+                        @if (Model.CurrentHallCode == 26)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 25 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 25 ? "blink" : "")">
+                        غرفه 25
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 14 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 14 ? "blink" : "")">
+                        غرفه 14
+                        @if (Model.CurrentHallCode == 14)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 13 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 13 ? "blink" : "")">
+                        غرفه 13
+                        @if (Model.CurrentHallCode == 13)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-1 plan-div-border" style="transform: rotate(-90deg); margin-right: 35px;">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 4 }))'>
+                    <span style="color: white;" class="@(Model.CurrentHallCode == 4 ? "blink" : "")">
+                        غرفه 4
+                        @if (Model.CurrentHallCode == 4)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</li>
+
+<li style="margin-top:40px">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-1 plan-div-border">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 46 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 46 ? "blink" : "")">
+                        غرفه 46
+                        @if (Model.CurrentHallCode == 46)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 37 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 37 ? "blink" : "")">
+                        غرفه 37
+                        @if (Model.CurrentHallCode == 37)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 36 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 36 ? "blink" : "")">
+                        غرفه 36
+                        @if (Model.CurrentHallCode == 36)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 35 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 35 ? "blink" : "")">
+                        غرفه 35
+                        @if (Model.CurrentHallCode == 35)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 24 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 24 ? "blink" : "")">
+                        غرفه 24
+                        @if (Model.CurrentHallCode == 24)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 23 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 23 ? "blink" : "")">
+                        غرفه 23
+                        @if (Model.CurrentHallCode == 23)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 12 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 12 ? "blink" : "")">
+                        غرفه 12
+                        @if (Model.CurrentHallCode == 12)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 11 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 11 ? "blink" : "")">
+                        غرفه 11
+                        @if (Model.CurrentHallCode == 11)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-1 plan-div-border">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 3 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 3 ? "blink" : "")">
+                        غرفه 3
+                        @if (Model.CurrentHallCode == 3)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</li>
+
+<li style="margin-top:40px">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-1 plan-div-border">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 45 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 45 ? "blink" : "")">
+                        غرفه 45
+                        @if (Model.CurrentHallCode == 45)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 34 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 34 ? "blink" : "")">
+                        غرفه 34
+                        @if (Model.CurrentHallCode == 34)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 32 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 32 ? "blink" : "")">
+                        غرفه 32
+                        @if (Model.CurrentHallCode == 32)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 22 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 22 ? "blink" : "")">
+                        غرفه 22
+                        @if (Model.CurrentHallCode == 22)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 20 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 20 ? "blink" : "")">
+                        غرفه 20
+                        @if (Model.CurrentHallCode == 20)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 10 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 10 ? "blink" : "")">
+                        غرفه 10
+                        @if (Model.CurrentHallCode == 10)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 8 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 8 ? "blink" : "")">
+                        غرفه 8
+                        @if (Model.CurrentHallCode == 8)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-1 plan-div-border">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 2 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 2 ? "blink" : "")">
+                        غرفه 2
+                        @if (Model.CurrentHallCode == 2)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</li>
+
+<li style="margin-top: -3px;">
+    <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-1 plan-div-border" style=" border-top: none !important;">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 44 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 44 ? "blink" : "")">
+                        غرفه 44
+                        @if (Model.CurrentHallCode == 44)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border" style=" border-top: none !important;">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 33 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 33 ? "blink" : "")">
+                        غرفه 33
+                        @if (Model.CurrentHallCode == 33)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 31 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 31 ? "blink" : "")">
+                        غرفه 31
+                        @if (Model.CurrentHallCode == 31)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border" style=" border-top: none !important;">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 21 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 21 ? "blink" : "")">
+                        غرفه 21
+                        @if (Model.CurrentHallCode == 21)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 19 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 19 ? "blink" : "")">
+                        غرفه 19
+                        @if (Model.CurrentHallCode == 19)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-3 plan-div-border" style=" border-top: none !important;">
+                <a style="margin-left: 50px" href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 9 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 9 ? "blink" : "")">
+                        غرفه 9
+                        @if (Model.CurrentHallCode == 9)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 7 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 7 ? "blink" : "")">
+                        غرفه 7
+                        @if (Model.CurrentHallCode == 7)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+            <div class="col-md-1 plan-div-border" style=" border-top: none !important;">
+                <a href='@(Url.Action("ShowHall", "Exhibition", new { Area = "", hallCode = 1 }))'>
+                    <span style="color: white" class="@(Model.CurrentHallCode == 1 ? "blink" : "")">
+                        غرفه 1
+                        @if (Model.CurrentHallCode == 1)
+                        {
+                            <i style="color: red" class="fa fa-location-arrow"></i>
+                        }
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</li>

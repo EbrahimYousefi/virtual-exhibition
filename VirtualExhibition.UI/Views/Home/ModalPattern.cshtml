@@ -1,0 +1,31 @@
+﻿@model ModalViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="modal fade" id="@(Model.ModalId)" tabindex="-1" role="dialog" aria-labelledby="staticBackdrop" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-@Model.ModalSize" role="document">
+        <div class="modal-content">
+            <div class="modal-header" style="@(Model.ModalId == "adsVideoModal" ? "display:none": "")">
+                <h5 class="modal-title">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Title))
+                    {
+                        @Model.Title
+                    }
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i style="font-size:15px;" aria-hidden="true" class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div data-scroll="true">
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Content))
+                    {
+                        @Html.Raw(Model.Content)
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

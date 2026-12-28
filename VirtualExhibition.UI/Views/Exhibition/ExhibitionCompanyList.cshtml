@@ -1,0 +1,57 @@
+﻿@model IEnumerable<CompanyListViewModel>
+
+@{
+    Layout = null;
+}
+
+@if (Model.Any())
+{
+    <div class="tab-content">
+        @foreach (var item in Model)
+        {
+            string title = Regex.Replace(item.CompanyName, @"[^\w\d]", "-");
+            title = Regex.Replace(title, @"\-+", "-");
+
+            <div role="tabpanel" class="tab-pane tab-pane1 fade show active" id="tab1">
+                <div class="schedule-block">
+                    <div class="inner-box">
+                        <div class="button-shared text-left" style="text-align:center">
+                            <a href='@Url.Action("ShowPlan", "Exhibition",new {code = item.CompanyCode, title = title})' class="theme-btn rounded-radius">  مشاهده غرفه شرکت </a>
+                        </div>
+                        <div class="inner-img-cont-block">
+                            <figure class="thumbs-box">
+                                <img alt="" src="@Context.Request.PathBase/File/Images/Company/@item.CompanyCode/Orginal/@item.CoverImage.FileName" />
+                            </figure>
+                            <div class="img-cont-box">
+                                <h4 class="schedule__title"><a> @item.CompanyName </a></h4>
+                                <div class="author__info">
+                                    مدیر عامل: @item.CEOName
+                                </div>
+                                <div class="author__info">
+                                    نام هیئت مدیره: @item.BoardName
+                                </div>
+                                <div class="author__info">
+                                    شماره ثبت: @item.RegistrationNumber
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+else
+{
+    <div class="col-md-12">
+        <div class="col-md-12" style="text-align:center">
+            <span>
+                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" width="6em" height="6em" style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);" preserveAspectRatio="xMidYMid meet" viewBox="0 0 24 24"><path d="M18 7V4h1c.55 0 1-.45 1-1s-.45-1-1-1H5c-.55 0-1 .45-1 1s.45 1 1 1h1v3c0 2.09 1.07 3.93 2.69 5A5.983 5.983 0 0 0 6 17v3H5c-.55 0-1 .45-1 1s.45 1 1 1h14c.55 0 1-.45 1-1s-.45-1-1-1h-1v-3c0-2.09-1.07-3.93-2.69-5A5.983 5.983 0 0 0 18 7zm-2 10v3H8v-3c0-2.21 1.79-4 4-4s4 1.79 4 4zm0-10c0 2.21-1.79 4-4 4S8 9.21 8 7V4h8v3z" fill="#626262" /><rect x="0" y="0" width="24" height="24" fill="rgba(0, 0, 0, 0)" /></svg>
+            </span>
+        </div>
+        <h2 style="text-align:center;color:#626262">
+            در حال حاضر هیچ شرکتی برای این رویداد ثبت نشده است
+        </h2>
+    </div>
+}

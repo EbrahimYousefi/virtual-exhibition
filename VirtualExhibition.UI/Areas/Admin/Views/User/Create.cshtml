@@ -1,0 +1,144 @@
+﻿@model UserViewModel
+
+@{
+    Layout = null;
+}
+
+<script src="~/js/select2/select2.js"></script>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.Id)
+    @Html.HiddenFor(model => model.Code)
+    @Html.HiddenFor(model => model.CurrentEmail)
+    @Html.HiddenFor(model => model.CurrentMobile)
+    @Html.HiddenFor(model => model.CurrentUserName)
+
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserName)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", @dir = "ltr", @placeholder = "نام کاربری" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CompanyName)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.CompanyName, new { @class = "form-control", @dir = "ltr", @placeholder = "نام شرکت" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.RegistrationNumber)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.RegistrationNumber, new { @class = "form-control", @dir = "ltr", @placeholder = "شماره ثبت" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CEOName)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.CEOName, new { @class = "form-control", @dir = "ltr", @placeholder = "نام مدیر عامل" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.BoardName)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.BoardName, new { @class = "form-control", @dir = "ltr", @placeholder = "نام هیئت مدیره" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.OperationNumber)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.OperationNumber, new { @class = "form-control", @dir = "ltr", @placeholder = "شماره بهره برداری" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Mobile)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Mobile, new { @class = "form-control", @dir = "ltr", @placeholder = "موبایل" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Email)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Email, new { @class = "form-control", @dir = "ltr", @placeholder = "ایمیل" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.CEONationalCode)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.CEONationalCode, new { @class = "form-control", @dir = "ltr", @placeholder = "کد ملی مدیر عامل" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.UserType)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.DropDownListFor(model => model.UserType, Model.UserTypeList, htmlAttributes: new { @class = "form-control js-example-basic-single", @id = "kt_select2_2", @style = "width:100%;" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Password)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.Password, new { @class = "form-control", @dir = "ltr", @type = "Password", @placeholder = "رمز عبور" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.ConfirmPassword)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextBoxFor(model => model.ConfirmPassword, new { @class = "form-control", @type = "Password", @dir = "ltr", @placeholder = "تایید رمز عبور" })
+                    <i class="icon-exclamation-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-12">
+            <label class="col-form-label text-left col-lg-12 col-sm-12">@Html.LabelFor(model => model.Address)</label>
+            <div class="col-md-12">
+                <div class="typeahead">
+                    @Html.TextAreaFor(model => model.Address, new { @class = "form-control", @dir = "ltr", @placeholder = "آدرس" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-light-primary font-weight-bold" data-dismiss="modal">انصراف</button>
+        <button type="submit" data-submit="ajax" data-callback="afterSaveUser" id="btnSubmit" class="btn btn-primary font-weight-bold">ثبت</button>
+    </div>
+}

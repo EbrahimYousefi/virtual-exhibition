@@ -1,0 +1,108 @@
+﻿
+@model FileUploadViewModel
+
+@{
+    var singleAudioFieldName = ViewData.TemplateInfo.HtmlFieldPrefix;
+    var secondAudioSelect = Guid.NewGuid();
+    var secondAudioUpload = Guid.NewGuid();
+}
+
+<script>
+    var singleAudioValueResult = "";
+
+    $(document).ready(function () {
+
+        $("#@secondAudioSelect").bind("click", function () {
+            $(this).parents('#@secondAudioUpload').find("input[type=file]").click();
+        });
+        $("#@secondAudioUpload input[type=file]").bind("change", function () {
+            readAudioSingleURL(this);
+        });
+
+        loadAudioSingleFiles();
+    });
+
+    function loadAudioSingleFiles() {
+        singleAudioValueResult = "";
+        @{
+            if (Model!=null && Model.Base64Content != null)
+            {
+                 <text>
+                     singleAudioValueResult += '@Model.FileName' + "*" + '@Model.Base64Content' + '*' + '@Model.Id' + "?";
+                     $("#noAudioFile").text('@Model.FileName');
+                </text>
+            }
+            else
+            {
+                <text>
+                     $("#@secondAudioUpload").removeClass('active');
+                     $("#noAudioFile").text("فایلی انتخاب نشده است...");
+                </text>
+            }
+        }
+        $("#@singleAudioFieldName").val(singleAudioValueResult);
+    }
+
+    function readAudioSinglefiles(files) {
+        var audioReader = new FileReader();
+        function readAudioFile(index) {
+            if (index >= files.length) {
+                $("#@singleAudioFieldName").val(singleAudioValueResult);
+                return
+            };
+            var audioFile = files[index];
+            if (audioFile.size <= 20000000 && (audioFile.type == "audio/mpeg" || audioFile.type == "audio/x-m4a")) {
+                audioReader.onload = function (e) {
+                    singleAudioValueResult = audioFile.name + "*" + e.target.result + "?";
+                    readAudioFile(index + 1)
+                }
+            }
+            audioReader.readAsDataURL(audioFile);
+        }
+
+        readAudioFile(0);
+    }
+
+    function readAudioSingleURL(input) {
+        if (input.files && input.files[0]) {
+            if (input.files[0].size <= 20000000) {
+                $("#fileAudioUploadResultSize").html("");
+                if (input.files[0].type == "audio/mpeg" || input.files[0].type == "audio/x-m4a") {
+                    $("#fileAudioUploadResultType").html("");
+                    $("#noAudioFile").text(input.files[0].name);
+                    readAudioSinglefiles(input.files)
+                }
+                else {
+                    $("#@secondAudioUpload").removeClass('active');
+                    $("#noAudioFile").text("فایلی انتخاب نشده است...");
+                    singleAudioValueResult = "";
+                    $("#fileAudioUploadResultType").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i> فرمت فایل صوتی باید mp3، m4a باشد");
+                }
+            }
+            else {
+                $("#@secondAudioUpload").removeClass('active');
+                $("#noAudioFile").text("فایلی انتخاب نشده است...");
+                singleAudioValueResult = "";
+                $("#fileAudioUploadResultSize").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i> حجم فایل صوتی باید کمتر از 20 مگابایت باشد");
+            }
+        }
+    }
+</script>
+
+<style>
+    .centerPage {
+        margin: auto;
+        width: 50%;
+        padding: 10px;
+    }
+</style>
+
+<div class="file-upload" style="margin-top:40px" id="@secondAudioUpload">
+    <div class="file-select" id="@secondAudioSelect">
+        <div class="file-select-name" id="noAudioFile">فایلی انتخاب نشده است...</div>
+        <br />
+        <div class="btn btn-primary">انتخاب فایل <i class="fa fa-arrow-alt-circle-up ml-2"></i></div>
+        <input type="file" accept=".mp3, .m4a" name="singleAudioChooseFile" id="singleAudioChooseFile">
+        <input type="hidden" id="@singleAudioFieldName" name="@singleAudioFieldName" />
+    </div>
+</div>

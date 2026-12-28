@@ -1,0 +1,71 @@
+﻿@model Guid
+
+@{
+    Layout = null;
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var jobOpportunityRequestsGridUrl = Url.Action("RequestsList", "JobOpportunity", new { @id = Model });}
+@(Html.Agrin2().Grid<JobOpportunityRequestsViewModelList>("jobOpportunityRequestsGrid", url: jobOpportunityRequestsGridUrl, gridTitle:"", showAddButton: false, showDelete: false, showEdit: false, initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        initiateJobOpportunityRequestsGrid();
+        Agrin2.View.Search("#jobOpportunityRequestsGrid", "initiateJobOpportunityRequestsGrid");
+    })
+
+    function downloadCv(id) {
+        var postUrl = `/Admin/JobOpportunity/DownloadCv`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    downloadFile(data.code, "JobOpportunityRequest", data.fileName);
+                    Agrin2.Notification.Success(data.message);
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'id': id },
+            "Form - Add Item", "body", "json",
+            'آیا میخواهید فایل رزومه را دانلود کنید',
+             "#3699FF", 'بله', "info");
+
+        return false;
+    }
+
+    function downloadFile(folderCode, entityName, fileName) {
+        var postUrl = '@Url.Action("DownloadFile", "Documents", new { Area = ""})';
+        var callBack =
+            function (data) {
+                var url = `/Documents/ShowFile?fileName=${data.fileName}`;
+                window.location = url;
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack,
+            { 'folderCode': folderCode, 'entityName': entityName, 'fileName': fileName},
+            "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function showDescription(id) {
+        Agrin2.View.LoadModal("/Admin/JobOpportunity/ShowJobOpportunityDescription/" + id, 'توضیحات', "showJobOpportunityDescriptionModal");
+    }
+
+    function initiateJobOpportunityRequestsGrid(data) {
+        if (data) {
+            jobOpportunityRequestsGrid.filterParameters = data;
+        }
+        else {
+            jobOpportunityRequestsGrid.filterParameters = "";
+        }
+
+        jobOpportunityRequestsGrid.isGetAndInitiateTogether = true;
+        jobOpportunityRequestsGrid.PageNumber = 1;
+        jobOpportunityRequestsGrid.InitialAndGetCountTogether();
+    }
+</script>

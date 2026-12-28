@@ -1,0 +1,39 @@
+﻿@model IEnumerable<NewsListViewModel>
+@inject VirtualExhibition.UI.Helper.DateTimes.ConvertDate convertDate
+
+@{
+    Layout = null;
+}
+
+@if (Model.Any())
+{
+    foreach (var item in Model)
+    {
+        string title = Regex.Replace(item.Title, @"[^\w\d]", "-");
+        title = Regex.Replace(title, @"\-+", "-");
+
+        <div class="recent-item">
+            <div class="recent-img">
+                <a href='@Url.Action("Details", "News",new {newsCode = item.Code, title = title})'>
+                    <img alt="@item.Title" src="@Context.Request.PathBase/File/Images/News/@item.Code/Cover/@item.CoverImage.FileName" />
+
+                </a>
+            </div>
+            <div class="recentpost-body">
+                <span class="recent__meta"> @(convertDate.ConvertMiladiToShamsi(item.CreatedDate, "dd MMMM yyyy")) توسط <a>@item.Creator</a></span>
+                <h4 class="recent__link">
+                    <a href='@Url.Action("Details", "News",new {newsCode = item.Code, title = title})'>@item.Title</a>
+                </h4>
+            </div>
+        </div>
+    }
+}
+
+else
+{
+    <div class="recent-item">
+        <div class="recentpost-body">
+            <span class="recent__meta">خبری برای نمایش وجود ندارد</span>
+        </div>
+    </div>
+}

@@ -1,0 +1,77 @@
+﻿
+@{
+    ViewData["Title"] = "صفحه اصلی";
+}
+
+<section class="slider-area slider-area2">
+    <div class="homepage-slide1">
+        <div class="single-slide-item slide-bg4">
+            <div class="slide-item-table">
+                <div class="slide-item-tablecell">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-12">
+                                <div class="banner-content">
+                                    <div class="section-heading">
+                                        <h2 class="section__title" style="text-align:center">
+                                            تارنمای نمایشگاه های مجازی استان کردستان
+                                        </h2>
+                                    </div>
+                                    <div class="btn-box" style="text-align:center">
+                                        <a href='@Url.Action("StartTour", "Home")' class="theme-btn rounded-radius"> شروع تور</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div id="inProgressExhibitionSection"></div>
+</section>
+
+<section>
+    <div id="newsListSection"></div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        loadInProgressExhibition();
+        loadNewsList();
+        checkShowAdsVideo();
+    });
+
+    function loadInProgressExhibition() {
+        Agrin2.AjaxManager.GetRequestAsync("/Exhibition/InProgressExhibition", function (data) {
+            $("#inProgressExhibitionSection").html(data);
+        }, "#inProgressExhibitionSection");
+    }
+
+    function loadNewsList() {
+        Agrin2.AjaxManager.GetRequestAsync("/News/HomePageNewsList", function (data) {
+            $("#newsListSection").html(data);
+        }, "#newsListSection");
+    }
+
+    function checkShowAdsVideo() {
+        var postUrl = `/Home/CheckShowAdsVideo`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    showAdsVideo();
+                }
+            }
+
+        Agrin2.AjaxManager.GeneralRequest(postUrl, callBack, "Form - Add Item", "body", "json");
+
+        return false;
+    }
+
+    function showAdsVideo() {
+        Agrin2.View.LoadModal("/Home/ShowAsdVideo/", 'فضای داخلی نمایشگاه', "adsVideoModal", "xl");
+    }
+</script>

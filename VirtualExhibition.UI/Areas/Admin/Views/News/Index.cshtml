@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<NewsViewModelList>("newsGrid", gridTitle:"لیست اخبار", initiateGrid: false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        bindAddNewsDialog();
+        initiateNewsGrid();
+        Agrin2.View.Search("#newsGrid", "initiateNewsGrid");
+    })
+
+    function bindAddNewsDialog() {
+        $("#newsGrid").find("[name='btnNewRecord']").click(function () {
+            var url = `/Admin/News/Create`;
+            window.location.href = url;        });
+    }
+
+    function loadEditNewsDialog(id) {
+        var url = `/Admin/News/Edit?id=${id}`;
+        window.location.href = url;
+    }
+
+    function initiateNewsGrid(data) {
+        if (data) {
+            newsGrid.filterParameters = data;
+        }
+        else {
+            newsGrid.filterParameters = "";
+        }
+        newsGrid.isGetAndInitiateTogether = true;
+        newsGrid.PageNumber = 1;
+        newsGrid.InitialAndGetCountTogether();
+    }
+</script>

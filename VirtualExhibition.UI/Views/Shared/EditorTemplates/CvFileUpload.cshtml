@@ -1,0 +1,99 @@
+﻿@model FileUploadViewModel
+@{var singleFieldName = ViewData.TemplateInfo.HtmlFieldPrefix;}
+
+<script>
+    var singleValueResult = "";
+
+    $(document).ready(function () {
+
+        $(".file-select").bind("click", function () {
+            $(this).parents('.file-upload').find("input[type=file]").click();
+        });
+        $(".file-upload input[type=file]").bind("change", function () {
+            readSingleURL(this);
+        });
+        loadSingleFiles();
+    });
+
+    function loadSingleFiles() {
+        singleValueResult = "";
+        @{
+            if (Model!=null && Model.Base64Content != null)
+            {
+                 <text>
+                     singleValueResult += '@Model.FileName' + "*" + '@Model.Base64Content' + '*' + '@Model.Id' + "?";
+                     $("#noFile").text('@Model.FileName');
+                </text>
+            }
+            else
+            {
+                <text>
+                     $(".file-upload").removeClass('active');
+                     $("#noFile").text("فایلی انتخاب نشده است");
+                </text>
+            }
+        }
+        $("#@singleFieldName").val(singleValueResult);
+    }
+
+    function readSinglefiles(files) {
+        var reader = new FileReader();
+        function readFile(index) {
+            if (index >= files.length) {
+                $("#@singleFieldName").val(singleValueResult);
+                return
+            };
+            var file = files[index];
+            if (file.size <= 5000000 && (file.type == "text/plain" || file.type == "application/pdf" || file.type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document")) {
+                reader.onload = function (e) {
+                    singleValueResult = file.name + "*" + e.target.result + "?";
+                    readFile(index + 1)
+                }
+            }
+            reader.readAsDataURL(file);
+        }
+        readFile(0);
+    }
+
+    function readSingleURL(input) {
+        if (input.files && input.files[0]) {
+            if (input.files[0].size <= 5000000) {
+                $("#fileUploadResultSize").html("");
+                if (input.files[0].type == "text/plain" || input.files[0].type == "application/pdf" || input.files[0].type == "application/vnd.openxmlformats-officedocument.wordprocessingml.document") {
+                    $("#fileUploadResultType").html("");
+                    $("#noFile").text(input.files[0].name);
+                    readSinglefiles(input.files)
+                }
+                else {
+                    $(".file-upload").removeClass('active');
+                    $("#noFile").text("فایلی انتخاب نشده است");
+                    singleValueResult = "";
+                    $("#fileUploadResultType").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i> نوع فایل باید PDF, TXT, DOC یا DOCX باشد");
+                }
+            }
+            else {
+                $(".file-upload").removeClass('active');
+                $("#noFile").text("فایلی انتخاب نشده است");
+                singleValueResult = "";
+                $("#fileUploadResultSize").html("<i style='color: red' class='fa fa-exclamation-triangle' aria-hidden='true'></i> حجم فایل باید کمتر از 5 مگابایت باشد");
+            }
+        }
+    }
+</script>
+
+<style>
+    .centerPage {
+        margin: auto;
+        width: 50%;
+        padding: 10px;
+    }
+</style>
+
+<div class="file-upload">
+    <div class="file-select">
+        <div class="file-select-button">انتخاب رزومه</div>
+        <div class="file-select-name" id="noFile">فایلی انتخاب نشده است</div>
+        <input type="file" accept=".pdf, .txt, .doc, .docx" name="singleChooseFile" id="singleChooseFile">
+        <input type="hidden" id="@singleFieldName" name="@singleFieldName" />
+    </div>
+</div>

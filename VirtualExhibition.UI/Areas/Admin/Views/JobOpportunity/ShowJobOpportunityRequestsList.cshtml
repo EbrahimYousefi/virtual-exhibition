@@ -1,0 +1,22 @@
+﻿@model Guid
+
+@{ 
+    Layout = null;
+}
+
+<div id="showJobOpportunityRequestsListSection"></div>
+
+<script>
+    $(function () {
+        laodJobOpportunityRequestsList();
+    })
+
+    function laodJobOpportunityRequestsList() {
+        var id = '@(Model)';
+
+        var url = `/Admin/JobOpportunity/Requests?id=${id}`;
+        Agrin2.AjaxManager.GetRequestAsync(url, function (data) {
+            $("#showJobOpportunityRequestsListSection").html(data);
+        }, "#showJobOpportunityRequestsListSection");
+    }
+</script>

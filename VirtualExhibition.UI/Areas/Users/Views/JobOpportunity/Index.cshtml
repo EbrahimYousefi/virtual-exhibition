@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Users/Views/Shared/_UserLayout.cshtml";
+}
+
+@using Agrin2.Helper.UIHelper
+
+@(Html.Agrin2().Grid<JobOpportunityViewModelList>("jobOpportunityGrid", gridTitle:"لیست فرصت های شغلی", initiateGrid: false, areaName: "Users"))
+
+<script>
+    $(function () {
+        bindAddJobOpportunityDialog();
+        initiateJobOpportunityGrid();
+        Agrin2.View.Search("#jobOpportunityGrid", "initiateJobOpportunityGrid");
+    })
+
+    function bindAddJobOpportunityDialog() {
+        $("#jobOpportunityGrid").find("[name='btnNewRecord']").click(function () {
+            var url = `/Users/JobOpportunity/Create`;
+            window.location.href = url;
+        });
+    }
+
+    function loadEditJobOpportunityDialog(id) {
+        var url = `/Users/JobOpportunity/Edit?id=${id}`;
+        window.location.href = url;
+    }
+
+    function showJobOpportunityRequestsList(id) {
+        Agrin2.View.LoadModal("/Users/JobOpportunity/ShowJobOpportunityRequestsList/" + id, 'لیست درخواست ها برای فرصت شغلی', "showJobOpportunityUserListModal", "xl");
+    }
+
+    function initiateJobOpportunityGrid(data) {
+        if (data) {
+            jobOpportunityGrid.filterParameters = data;
+        }
+        else {
+            jobOpportunityGrid.filterParameters = "";
+        }
+
+        jobOpportunityGrid.isGetAndInitiateTogether = true;
+        jobOpportunityGrid.PageNumber = 1;
+        jobOpportunityGrid.InitialAndGetCountTogether();
+    }
+</script>

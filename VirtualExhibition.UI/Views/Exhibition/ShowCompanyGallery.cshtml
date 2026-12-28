@@ -1,0 +1,72 @@
+﻿@model CompanyGalleryViewModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    .w-100 {
+        width: auto !important;
+    }
+
+    @@media (min-width: 575px) {
+        .modal-content {
+            width: auto;
+        }
+    }
+</style>
+
+<link href="~/css/gallery/gallery.css" rel="stylesheet" />
+<script src="~/js/gallery/gallery.js"></script>
+
+@if (Model.Documents.Any())
+{
+    int dataSlide = 0, targetSlide = 0;
+    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+            @foreach (var documentItem in Model.Documents)
+            {
+
+                <li data-target="#carouselExampleIndicators" data-slide-to="@(++dataSlide)" class="@(dataSlide == 0 ? "active" : "")"></li>
+
+                dataSlide++;
+            }
+        </ol>
+        <div class="carousel-inner">
+            @foreach (var documentItem in Model.Documents)
+            {
+                <div class="carousel-item @(targetSlide == 0 ? "active" : "")">
+                    <img class="d-block" height="550" width="800" alt="@documentItem.FileName" src="@Context.Request.PathBase/File/Images/Company/@Model.Code/Zoom/@documentItem.FileName" />
+                </div>
+
+                targetSlide++;
+            }
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">قبلی</span>
+        </a>
+        <a id="nextSlideClick" class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">بعدی</span>
+        </a>
+    </div>
+}
+
+else
+{
+    <div style="text-align:center" class="col-md-12">
+        <h4 class="text-muted font-weight-bolder">گالری محصولات شرکت خالی است</h4>
+    </div>
+}
+
+<div class="modal-footer">
+    <button style="font-family:'Vazir'" type="button" class="btn btn-primary font-weight-bold" data-dismiss="modal">بستن</button>
+</div>
+
+<script>
+    $(document).ready(function() {
+
+        setInterval(function() { $("#nextSlideClick").click(); }, 3000);
+    });
+</script>

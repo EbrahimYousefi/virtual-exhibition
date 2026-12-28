@@ -1,0 +1,72 @@
+﻿@model IEnumerable<NewsListViewModel>
+@inject VirtualExhibition.UI.Helper.DateTimes.ConvertDate convertDate
+
+@{
+    Layout = null;
+}
+
+<style>
+    .blog-content p, span {
+        text-align: justify !important;
+        font-size: 16px !important;
+        line-height: 28px !important;
+        margin-bottom: 25px !important;
+        font-family: iransans-UltraLight !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 95ch;
+    }
+</style>
+
+@if (Model.Any())
+{
+    <section class="blog-area section-padding-bottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="section-heading">
+                        <h5 class="section__meta rounded-radius">اخبار</h5>
+                        <h2 class="section__title">آخرین اخبار را <br>چک کنید</h2>
+                    </div>
+                    <div class="section-divider"></div>
+                </div>
+            </div>
+            <div class="row blog-content-wrap padding-top-35px">
+                @foreach (var item in Model)
+                {
+                    string title = Regex.Replace(item.Title, @"[^\w\d]", "-");
+                    title = Regex.Replace(title, @"\-+", "-");
+
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="card-item">
+                            <div class="blog-img-box">
+                                <img alt="@item.Title" src="@Context.Request.PathBase/File/Images/News/@item.Code/Cover/@item.CoverImage.FileName" />
+
+                                <span class="blog__date"> <i class="la la-calendar"></i>@(convertDate.ConvertMiladiToShamsi(item.CreatedDate, "dd MMMM yyyy"))</span>
+                            </div>
+                            <div class="blog-content">
+                                <ul class="blog__list">
+                                    <li><span class="la la-user"></span>توسط  <a>@item.Creator</a></li>
+                                </ul>
+                                <h3 class="blog__title"><a href='@Url.Action("Details", "News",new {newsCode = item.Code, title = title})'> @item.Title </a></h3>
+                                <div class="theme-shape"></div>
+                                <p class="blog__desc textalign" style="text-align:justify">
+                                    @Html.Raw(item.Description)
+                                </p>
+                                <a style="margin-top: 30px;" href='@Url.Action("Details", "News",new {newsCode = item.Code, title = title})' class="read-more">ادامه مطلب <span class="la la-long-arrow-left"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="button-shared text-center padding-top-30px">
+                        <a href='@Url.Action("List", "News", new { page = 1})' class="theme-btn rounded-radius"> مرور تمام خبرها </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}

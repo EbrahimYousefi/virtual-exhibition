@@ -1,0 +1,86 @@
+﻿@model bool
+
+@{
+    ViewData["Title"] = "Index";
+
+    if (Model)
+    {
+        Layout = null;
+    }
+    else
+    {
+        Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    }
+}
+
+@using Agrin2.Helper.UIHelper
+
+@{ var userRequestGridUrl = Url.Action("UserRequestList", "User");}
+@(Html.Agrin2().Grid<UserRequestViewModelList>("userRequestGrid", url: userRequestGridUrl, gridTitle:"لیست درخواست های کاربران", initiateGrid: false,showAddButton:false, showDelete:false, areaName: "Admin"))
+
+<script>
+    $(function () {
+        Agrin2.View.Search("#userRequestGrid", "initiateuserRequestGrid");
+        initiateuserRequestGrid();
+    })
+
+    function loadEditUserRequestDialog(id) {
+        Agrin2.View.LoadModal("/Admin/User/UserRequestDetails/" + id, 'درخواست شرکت در رویداد', "updateUserRequestGridModal");
+    }
+
+    function initiateuserRequestGrid(data) {
+        if (data) {
+            userRequestGrid.filterParameters = data;
+        }
+        else {
+            userRequestGrid.filterParameters = "";
+        }
+        userRequestGrid.isGetAndInitiateTogether = true;
+        userRequestGrid.PageNumber = 1;
+        userRequestGrid.InitialAndGetCountTogether();
+    }
+
+    function acceptUserRequest(id) {
+        var postUrl = `/Admin/User/AcceptUserRequest`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("updateUserRequestGridModal");
+                    userRequestGrid.InitialAndGetCountTogether();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'id': id },
+            "Form - Edit Item", "body", "json",
+            'آیا میخواهید درخواست را تایید کنید؟',
+            "#3699FF", 'بله آن را تایید کن', "info");
+
+        return false;
+    }
+
+    function rejectUserRequest(id) {
+        var postUrl = `/Admin/User/RejectUserRequest`;
+        var callBack =
+            function (data) {
+                if (data.success) {
+                    Agrin2.Notification.Success(data.message);
+                    Agrin2.View.CloseModal("updateUserRequestGridModal");
+                    userRequestGrid.InitialAndGetCountTogether();
+                }
+                else {
+                    Agrin2.Notification.Error(data.message);
+                }
+            }
+        Agrin2.AjaxManager.GeneralRequestWithConfirm(
+            postUrl, callBack, { 'id': id },
+            "Form - Edit Item", "body", "json",
+            'آیا میخواهید درخواست را رد کنید؟',
+            "#3699FF", 'بله آن را رد کن', "info");
+
+        return false;
+    }
+</script>
